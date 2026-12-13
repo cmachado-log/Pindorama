@@ -3,7 +3,8 @@
 Projeto final do Programa Transforma Futuros (Recode), desenvolvido para reunir informações sobre etnias, terras indígenas, legislação e um glossário com pronúncia em áudio em uma interface web organizada e acessível.
 
 ## Demonstração e Repositório
-- **Site ao vivo (Vercel):** `SUA_URL_DA_VERCEL`
+- **Site ao vivo (Vercel):**
+https://pindorama-six.vercel.app/
 - **Repositório:** `https://github.com/cmachado-log/Pindorama`
 
 ## Funcionalidades atuais
