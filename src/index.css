@@ -1,0 +1,1423 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #faf6ee;
+  color: #162a1e;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= NAVBAR COMBINANDO COM A LOGO ================= */
+.navbar {
+  background-color: #162a1e;
+  color: #efe5ce;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(239, 229, 206, 0.14);
+}
+
+.navbar-inner {
+  width: 100%;
+  padding: 0.85rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  cursor: pointer;
+}
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.06);
+}
+
+.brand h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #efe5ce;
+  letter-spacing: 0.3px;
+}
+
+.brand span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e5a93b;
+  margin-top: 0.2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  background-color: rgba(239, 229, 206, 0.08);
+  color: #efe5ce;
+  border: 1px solid rgba(239, 229, 206, 0.16);
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-pill:hover {
+  background-color: rgba(239, 229, 206, 0.18);
+}
+
+.nav-pill.ativa {
+  background-color: #e5a93b;
+  color: #162a1e;
+  border-color: #e5a93b;
+  font-weight: 600;
+}
+
+/* ================= HERO NA PALETA DA LOGO ================= */
+.hero-org {
+  background: linear-gradient(180deg, #162a1e 0%, #223d2c 100%);
+  color: #efe5ce;
+  position: relative;
+  padding-top: 2rem;
+}
+
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2.75rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.badge-sol {
+  display: inline-block;
+  background-color: rgba(229, 169, 59, 0.18);
+  color: #e5a93b;
+  border: 1px solid rgba(229, 169, 59, 0.45);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  margin-bottom: 0.95rem;
+}
+
+.hero-copy h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: #faf6ee;
+  margin-bottom: 0.85rem;
+}
+
+.hero-copy p {
+  font-size: 1.04rem;
+  color: #d6ceb8;
+  max-width: 540px;
+  margin-bottom: 1.6rem;
+}
+
+.hero-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.btn-primario-org {
+  display: inline-block;
+  background-color: #d8643a;
+  color: #faf6ee;
+  text-decoration: none;
+  border: none;
+  border-radius: 999px;
+  padding: 0.82rem 1.65rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(216, 100, 58, 0.32);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-primario-org:hover {
+  background-color: #bf522b;
+  transform: translateY(-2px);
+}
+
+.btn-contorno-org {
+  background-color: transparent;
+  color: #efe5ce;
+  border: 2px solid rgba(239, 229, 206, 0.45);
+  border-radius: 999px;
+  padding: 0.74rem 1.45rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-contorno-org:hover {
+  background-color: #efe5ce;
+  color: #162a1e;
+  border-color: #efe5ce;
+}
+
+.hero-ilustracao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-img-destaque,
+.hero-ilustracao svg {
+  width: 100%;
+  max-width: 390px;
+  max-height: 270px;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 2px solid rgba(239, 229, 206, 0.28);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
+.hero-onda {
+  display: block;
+  width: 100%;
+  height: 55px;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4.5rem;
+  flex: 1;
+}
+
+/* ================= BUSCA E FILTROS ================= */
+.painel-busca {
+  background-color: #f3ecde;
+  border: 2px solid #e2d7c1;
+  border-radius: 22px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.input-busca {
+  width: 100%;
+  padding: 0.85rem 1.2rem;
+  border: 2px solid #d6c9b0;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #162a1e;
+  font-family: inherit;
+  font-size: 0.98rem;
+}
+
+.input-busca:focus {
+  outline: none;
+  border-color: #223d2c;
+}
+
+.filtros-regiao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-regiao {
+  background-color: #ffffff;
+  color: #223d2c;
+  border: 2px solid #d6c9b0;
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip-regiao:hover {
+  border-color: #223d2c;
+  background-color: #efe5ce;
+}
+
+.chip-regiao.ativo {
+  background-color: #162a1e;
+  color: #efe5ce;
+  border-color: #162a1e;
+}
+
+/* ================= CARDS ================= */
+.lista-etnias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+  gap: 1.75rem;
+}
+
+.card-etnia {
+  background-color: #ffffff;
+  border: 2px solid #e6dcc8;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 22px rgba(22, 42, 30, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-etnia:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(22, 42, 30, 0.13);
+}
+
+.card-imagem {
+  width: 100%;
+  height: 195px;
+  object-fit: cover;
+}
+
+.card-capa-ilustrada {
+  position: relative;
+  height: 125px;
+  background: linear-gradient(135deg, #162a1e 0%, #284734 100%);
+  overflow: hidden;
+}
+
+.card-capa-ilustrada svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.card-sigla {
+  position: absolute;
+  bottom: 12px;
+  left: 18px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #efe5ce;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.card-corpo {
+  padding: 1.4rem 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-topo h2 {
+  font-family: 'Fredoka', sans-serif;
+  color: #162a1e;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.btn-excluir {
+  background-color: #fcedea;
+  color: #bf522b;
+  border: none;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-excluir:hover {
+  background-color: #d8643a;
+  color: #ffffff;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.tag {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+}
+
+.tag-regiao {
+  background-color: #e4ede6;
+  color: #162a1e;
+}
+
+.tag-tronco {
+  background-color: #f9ebd0;
+  color: #8f5c08;
+}
+
+.card-historia {
+  font-size: 0.96rem;
+  color: #3c4a3f;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 1.3rem;
+  flex: 1;
+}
+
+.btn-ler-mais {
+  align-self: flex-start;
+  background-color: #f3ecde;
+  color: #162a1e;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1.05rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-ler-mais:hover {
+  background-color: #d8643a;
+  color: #ffffff;
+}
+
+/* ================= ESTADO VAZIO ================= */
+.estado-vazio {
+  background-color: #f3ecde;
+  border: 2px dashed #cbbda2;
+  border-radius: 24px;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+}
+
+.estado-vazio h3 {
+  font-family: 'Fredoka', sans-serif;
+  color: #162a1e;
+  font-size: 1.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.estado-vazio p {
+  color: #4f5c52;
+  margin-bottom: 1.5rem;
+}
+
+/* ================= FORMULÁRIO ================= */
+.formulario {
+  background-color: #ffffff;
+  border: 2px solid #e6dcc8;
+  border-radius: 24px;
+  padding: 2.25rem;
+  box-shadow: 0 10px 28px rgba(22, 42, 30, 0.06);
+}
+
+.form-cabecalho {
+  margin-bottom: 1.75rem;
+}
+
+.badge-urucum {
+  display: inline-block;
+  background-color: #fcedea;
+  color: #bf522b;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.form-cabecalho h2 {
+  font-family: 'Fredoka', sans-serif;
+  color: #162a1e;
+  font-size: 1.75rem;
+}
+
+.form-cabecalho p {
+  color: #4f5c52;
+  font-size: 0.96rem;
+}
+
+.campos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo-espaco {
+  margin-top: 1.1rem;
+}
+
+.campo-grupo label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #223d2c;
+}
+
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 0.85rem 1.05rem;
+  border: 2px solid #dcd0b8;
+  border-radius: 14px;
+  background-color: #fcfaf5;
+  color: #162a1e;
+  font-family: inherit;
+  font-size: 0.96rem;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+  outline: none;
+  border-color: #223d2c;
+  background-color: #ffffff;
+}
+
+.formulario textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.btn-secundario {
+  background-color: #f3ecde;
+  color: #3c4a3f;
+  border: none;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-secundario:hover {
+  background-color: #e6dcc8;
+}
+
+/* ================= ABA SOBRE ================= */
+.sobre-box {
+  background-color: #ffffff;
+  border: 2px solid #e6dcc8;
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 28px rgba(22, 42, 30, 0.06);
+}
+
+.sobre-box h2 {
+  font-family: 'Fredoka', sans-serif;
+  color: #162a1e;
+  font-size: 1.85rem;
+  margin-bottom: 1rem;
+}
+
+.sobre-box p {
+  color: #3c4a3f;
+  margin-bottom: 1rem;
+  font-size: 1.02rem;
+  max-width: 760px;
+}
+
+.sobre-pilares {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin: 1.75rem 0;
+}
+
+.pilar-card {
+  border-radius: 18px;
+  padding: 1.4rem;
+}
+
+.pilar-card.verde {
+  background-color: #e6efe8;
+}
+
+.pilar-card.amarelo {
+  background-color: #f9efd8;
+}
+
+.pilar-card h3 {
+  font-family: 'Fredoka', sans-serif;
+  color: #162a1e;
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.pilar-card p {
+  font-size: 0.94rem;
+  margin-bottom: 0;
+}
+
+.tech-area {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed #e6dcc8;
+}
+
+.tech-titulo {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #4f5c52;
+  margin-bottom: 0.75rem;
+}
+
+.tech-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.tech-badges span {
+  background-color: #162a1e;
+  color: #efe5ce;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.85rem;
+}
+
+/* ================= MODAL ================= */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(16, 30, 21, 0.74);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 100;
+}
+
+.modal-caixa {
+  background-color: #ffffff;
+  border-radius: 24px;
+  max-width: 660px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.modal-imagem {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.modal-conteudo {
+  padding: 2rem;
+}
+
+.modal-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.modal-topo h2 {
+  font-family: 'Fredoka', sans-serif;
+  color: #162a1e;
+  font-size: 1.85rem;
+}
+
+.btn-fechar-modal {
+  background-color: #f3ecde;
+  color: #162a1e;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-fechar-modal:hover {
+  background-color: #d8643a;
+  color: #ffffff;
+}
+
+.modal-texto {
+  color: #2f3b32;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* ================= RODAPÉ ================= */
+.rodape {
+  margin-top: auto;
+}
+
+.rodape-onda {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+.rodape-conteudo {
+  background-color: #162a1e;
+  color: #efe5ce;
+  padding: 1.4rem 1.5rem 1.8rem;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 760px) {
+ .hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+  .campos-grid,
+  .sobre-pilares {
+    grid-template-columns: 1fr;
+  }
+}
+.hero-slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #162a1e;
+  border: 1px solid rgba(239, 229, 206, 0.22);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+}
+
+.hero-slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out, transform 6s ease-out;
+  transform: scale(1.03);
+}
+.hero-slide-img.ativa {
+  opacity: 0.42;
+  transform: scale(1);
+}
+
+.hero-slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out, transform 6s ease-out;
+  transform: scale(1.04);
+}
+
+.hero-slide-img.ativa {
+  opacity: 0.38;
+  transform: scale(1);
+}
+.btn-editar {
+  background: rgba(22, 42, 30, 0.08);
+  color: #162a1e;
+  border: 1px solid rgba(22, 42, 30, 0.2);
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-editar:hover {
+  background: #162a1e;
+  color: #efe5ce;
+}
+
+.input-select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(22, 42, 30, 0.16);
+  background-color: #ffffff;
+  color: #162a1e;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.input-select:focus {
+  outline: none;
+  border-color: #d8643a;
+}
+.modal-secao-relacionada {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(22, 42, 30, 0.12);
+}
+
+.modal-secao-relacionada h3 {
+  font-size: 1rem;
+  color: #162a1e;
+  margin-bottom: 0.65rem;
+}
+
+.modal-vazio {
+  font-size: 0.88rem;
+  color: #5c6b61;
+  font-style: italic;
+}
+
+.modal-lista-rel {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.modal-lista-rel li {
+  background: #faf6ee;
+  border-left: 3px solid #d8643a;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0 10px 10px 0;
+  font-size: 0.9rem;
+  color: #223d2c;
+}
+/* === LAYOUT EDITORIAL: DOSSIÊS HORIZONTAIS === */
+.lista-etnias {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.dossie-etnia {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  background: #ffffff;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(22, 42, 30, 0.1);
+  box-shadow: 0 12px 30px rgba(22, 42
+  /* === PAINÉIS FULL-IMAGE COM TEXTO SOBREPOSTO === */
+.lista-etnias {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.painel-etnia {
+  position: relative;
+  width: 100%;
+  min-height: 410px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #162a1e;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-shadow: 0 18px 40px rgba(22, 42, 30, 0.16);
+  border: 1px solid rgba(22, 42, 30, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.painel-etnia:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(22, 42, 30, 0.24);
+}
+
+.painel-imagem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.55s ease;
+}
+
+.painel-etnia:hover .painel-imagem {
+  transform: scale(1.03);
+}
+
+.painel-capa-ilustrada {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #162a1e 0%, #274734 100%);
+}
+
+.painel-capa-ilustrada svg {
+  width: 100%;
+  height: 100%;
+}
+
+.painel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13, 26, 18, 0.96) 0%,
+    rgba(13, 26, 18, 0.78) 45%,
+    rgba(13, 26, 18, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+.painel-topo-acoes {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.painel-btn-admin {
+  background: rgba(13, 26, 18, 0.65);
+  backdrop-filter: blur(8px);
+  color: #faf6ee;
+  border: 1px solid rgba(250, 246, 238, 0.25);
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.painel-btn-admin:hover {
+  background: rgba(229, 169, 59, 0.9);
+  color: #162a1e;
+  border-color: #e5a93b;
+}
+
+.painel-btn-excluir:hover {
+  background: #d8643a;
+  color: #ffffff;
+  border-color: #d8643a;
+}
+
+.painel-conteudo {
+  position: relative;
+  z-index: 2;
+  padding: 2.25rem 2.5rem;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.painel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.painel-tag-regiao {
+  background: rgba(229, 169, 59, 0.22);
+  border: 1px solid rgba(229, 169, 59, 0.5);
+  color: #f7d082;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.painel-tag-tronco {
+  background: rgba(250, 246, 238, 0.14);
+  border: 1px solid rgba(250, 246, 238, 0.28);
+  color: #faf6ee;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.painel-titulo {
+  font-size: 2.15rem;
+  line-height: 1.15;
+  color: #faf6ee;
+  margin: 0;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.painel-historia {
+  color: rgba(250, 246, 238, 0.9);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.painel-btn-ler {
+  margin-top: 0.4rem;
+  background: #d8643a;
+  color: #ffffff;
+  border: none;
+  padding: 0.72rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.painel-btn-ler:hover {
+  background: #c25229;
+  transform: translateX(3px);
+}
+
+@media (max-width: 768px) {
+  .painel-etnia {
+    min-height: 360px;
+  }
+
+  .painel-conteudo {
+    padding: 1.5rem;
+  }
+
+  .painel-titulo {
+    font-size: 1.65rem;
+  }
+}
+.lista-etnias {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+/* =========================================================
+   RESPONSIVIDADE GLOBAL (DESKTOP, TABLET E MOBILE)
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, iframe, svg {
+  max-width: 100%;
+}
+
+/* --- TABLET (até 960px) --- */
+@media (max-width: 960px) {
+  /* Navbar empilha logo e botões confortavelmente */
+  header nav, .navbar-container {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+    padding: 0.85rem 1rem !important;
+  }
+
+  /* Painéis principais da Home */
+  .painel-etnia {
+    min-height: 440px !important;
+  }
+
+  /* Dicionário A-Z: transforma grade de 3 colunas em 2 colunas */
+  dl > div {
+    grid-template-columns: 1fr auto !important;
+    gap: 0.65rem !important;
+  }
+
+  dl > div > dt {
+    grid-column: 1 / 2 !important;
+  }
+
+  dl > div > dd {
+    grid-column: 1 / -1 !important;
+    margin-top: 0.35rem !important;
+  }
+}
+
+/* --- CELULAR (até 640px) --- */
+@media (max-width: 640px) {
+  /* Ajuste geral de containers e seções */
+  section, main {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  /* Botões do menu superior em pílulas menores e centralizadas */
+  header button, nav button {
+    padding: 0.48rem 0.85rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* Painéis Full-Image dos Povos na Home */
+  .painel-etnia {
+    min-height: 390px !important;
+    border-radius: 18px !important;
+    margin-bottom: 1.35rem !important;
+  }
+
+  .painel-etnia > div:last-child {
+    padding: 1.35rem 1.25rem !important;
+    gap: 0.6rem !important;
+  }
+
+  .painel-etnia h2 {
+    font-size: 1.55rem !important;
+  }
+
+  .painel-etnia p {
+    font-size: 0.92rem !important;
+  }
+
+  /* Botões Editar/Remover no topo do painel */
+  .painel-etnia > div:nth-child(3) {
+    top: 0.85rem !important;
+    right: 0.85rem !important;
+  }
+
+  .painel-etnia > div:nth-child(3) button {
+    padding: 0.35rem 0.72rem !important;
+    font-size: 0.76rem !important;
+  }
+
+  /* Página Completa de Dossiê do Povo */
+  div[style*="z-index: 9999"] header {
+    padding: 0.75rem 1rem !important;
+  }
+
+  div[style*="z-index: 9999"] section:first-of-type {
+    min-height: 340px !important;
+  }
+
+  div[style*="z-index: 9999"] section:first-of-type > div:last-child {
+    padding: 2rem 1.15rem !important;
+  }
+
+  div[style*="z-index: 9999"] main {
+    grid-template-columns: 1fr !important;
+    padding: 1.5rem 1rem 3rem !important;
+    gap: 1.5rem !important;
+  }
+
+  div[style*="z-index: 9999"] iframe {
+    height: 240px !important;
+  }
+
+  /* Dicionário A-Z e Cabeçalhos escuros */
+  div[style*="background: rgb(22, 42, 30)"],
+  div[style*="background: #162a1e"] {
+    padding: 1.5rem 1.25rem !important;
+    border-radius: 18px !important;
+  }
+
+  div[style*="background: rgb(22, 42, 30)"] h1,
+  div[style*="background: #162a1e"] h1 {
+    font-size: 1.55rem !important;
+  }
+
+  /* Formulários de cadastro em 1 coluna no celular */
+  form {
+    grid-template-columns: 1fr !important;
+    padding: 1.2rem !important;
+  }
+
+  /* Modais de edição/cadastro */
+  dialog, .modal-content, form[style*="max-width"] {
+    width: 94vw !important;
+    margin: 1rem auto !important;
+  }
+}
+
+/* =========================================================
+   RESPONSIVIDADE GLOBAL (DESKTOP, TABLET E MOBILE)
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, iframe, svg {
+  max-width: 100%;
+}
+
+/* --- TABLET (até 960px) --- */
+@media (max-width: 960px) {
+  /* Navbar empilha logo e botões confortavelmente */
+  header nav, .navbar-container {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+    padding: 0.85rem 1rem !important;
+  }
+
+  /* Painéis principais da Home */
+  .painel-etnia {
+    min-height: 440px !important;
+  }
+
+  /* Dicionário A-Z: transforma grade de 3 colunas em 2 colunas */
+  dl > div {
+    grid-template-columns: 1fr auto !important;
+    gap: 0.65rem !important;
+  }
+
+  dl > div > dt {
+    grid-column: 1 / 2 !important;
+  }
+
+  dl > div > dd {
+    grid-column: 1 / -1 !important;
+    margin-top: 0.35rem !important;
+  }
+}
+
+/* --- CELULAR (até 640px) --- */
+@media (max-width: 640px) {
+  /* Ajuste geral de containers e seções */
+  section, main {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  /* Botões do menu superior em pílulas menores e centralizadas */
+  header button, nav button {
+    padding: 0.48rem 0.85rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* Painéis Full-Image dos Povos na Home */
+  .painel-etnia {
+    min-height: 390px !important;
+    border-radius: 18px !important;
+    margin-bottom: 1.35rem !important;
+  }
+
+  .painel-etnia > div:last-child {
+    padding: 1.35rem 1.25rem !important;
+    gap: 0.6rem !important;
+  }
+
+  .painel-etnia h2 {
+    font-size: 1.55rem !important;
+  }
+
+  .painel-etnia p {
+    font-size: 0.92rem !important;
+  }
+
+  /* Botões Editar/Remover no topo do painel */
+  .painel-etnia > div:nth-child(3) {
+    top: 0.85rem !important;
+    right: 0.85rem !important;
+  }
+
+  .painel-etnia > div:nth-child(3) button {
+    padding: 0.35rem 0.72rem !important;
+    font-size: 0.76rem !important;
+  }
+
+  /* Página Completa de Dossiê do Povo */
+  div[style*="z-index: 9999"] header {
+    padding: 0.75rem 1rem !important;
+  }
+
+  div[style*="z-index: 9999"] section:first-of-type {
+    min-height: 340px !important;
+  }
+
+  div[style*="z-index: 9999"] section:first-of-type > div:last-child {
+    padding: 2rem 1.15rem !important;
+  }
+
+  div[style*="z-index: 9999"] main {
+    grid-template-columns: 1fr !important;
+    padding: 1.5rem 1rem 3rem !important;
+    gap: 1.5rem !important;
+  }
+
+  div[style*="z-index: 9999"] iframe {
+    height: 240px !important;
+  }
+
+  /* Dicionário A-Z e Cabeçalhos escuros */
+  div[style*="background: rgb(22, 42, 30)"],
+  div[style*="background: #162a1e"] {
+    padding: 1.5rem 1.25rem !important;
+    border-radius: 18px !important;
+  }
+
+  div[style*="background: rgb(22, 42, 30)"] h1,
+  div[style*="background: #162a1e"] h1 {
+    font-size: 1.55rem !important;
+  }
+
+  /* Formulários de cadastro em 1 coluna no celular */
+  form {
+    grid-template-columns: 1fr !important;
+    padding: 1.2rem !important;
+  }
+
+  /* Modais de edição/cadastro */
+  dialog, .modal-content, form[style*="max-width"] {
+    width: 94vw !important;
+    margin: 1rem auto !important;
+  }
+}
+
+/* === AJUSTE FINO MOBILE (HERO E NAVBAR) === */
+@media (max-width: 768px) {
+  .navbar, header > div, nav {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 0.75rem !important;
+  }
+
+  .nav-links, nav ul, header nav {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+    gap: 0.5rem !important;
+  }
+
+  .hero-grid, .hero-container, .hero-content, .hero > div {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+    padding: 1.5rem 1.1rem !important;
+  }
+
+  .hero h1, section h1 {
+    font-size: 1.85rem !important;
+    line-height: 1.2 !important;
+    word-break: normal !important;
+  }
+
+  .hero-visual, .hero-card, .hero-ilustracao {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* === FORÇA RESPONSIVIDADE TOTAL NO TOPO / HERO (MOBILE E TABLET) === */
+@media (max-width: 900px) {
+  header, header > *, main > section:first-child, main > section:first-child > * {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  header nav, header ul, header > div > div:last-child {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+    gap: 0.5rem !important;
+  }
+
+  main > section:first-child h1,
+  header h1 {
+    font-size: clamp(1.65rem, 6.5vw, 2.5rem) !important;
+    line-height: 1.2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  main > section:first-child p,
+  header p {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 0.98rem !important;
+  }
+}
