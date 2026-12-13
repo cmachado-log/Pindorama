@@ -876,8 +876,10 @@ body {
   border-radius: 22px;
   overflow: hidden;
   border: 1px solid rgba(22, 42, 30, 0.1);
-  box-shadow: 0 12px 30px rgba(22, 42
-  /* === PAINÉIS FULL-IMAGE COM TEXTO SOBREPOSTO === */
+  box-shadow: 0 12px 30px rgba(22, 42, 30, 0.08);
+}
+
+/* === PAINÉIS FULL-IMAGE COM TEXTO SOBREPOSTO === */
 .lista-etnias {
   display: flex;
   flex-direction: column;
@@ -1420,4 +1422,30 @@ img, iframe, svg {
     max-width: 100% !important;
     font-size: 0.98rem !important;
   }
+}
+/* Fundo com grafismos encravados sutis */
+.fundo-grafismo-encravado {
+  background-color: #faf8f3; /* tom off-white/areia natural, menos agressivo que branco puro */
+  background-image: 
+    /* Sombra interna suave para efeito de baixo-relevo */
+    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%235c4732' stroke-width='1.15' stroke-opacity='0.065' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Losango Marajoara central --%3E%3Cpath d='M70 18 L92 40 L70 62 L48 40 Z'/%3E%3Cpath d='M70 26 L84 40 L70 54 L56 40 Z'/%3E%3Ccircle cx='70' cy='40' r='2.5'/%3E%3C!-- Escalonado / grega lateral esquerda --%3E%3Cpath d='M14 22 H26 V34 H34 V46 H22'/%3E%3C!-- Escalonado / grega lateral direita --%3E%3Cpath d='M126 22 H114 V34 H106 V46 H118'/%3E%3C!-- Runa em cruz / encruzilhada inferior --%3E%3Cpath d='M35 92 V116 M23 104 H47 M29 98 L41 110 M41 98 L29 110'/%3E%3C!-- Espinha / flecha geométrica inferior direita --%3E%3Cpath d='M92 114 L106 94 L120 114 M106 94 V122 M98 106 L106 100 L114 106'/%3E%3C!-- Pontos de entalhe --%3E%3Ccircle cx='70' cy='84' r='1.5'/%3E%3Ccircle cx='18' cy='74' r='1.5'/%3E%3Ccircle cx='122' cy='74' r='1.5'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Segundo layer deslocado em 1px para simular relevo cravado na luz */
+    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M70 19 L92 41 L70 63 L48 41 Z'/%3E%3Cpath d='M70 27 L84 41 L70 55 L56 41 Z'/%3E%3Cpath d='M14 23 H26 V35 H34 V47 H22'/%3E%3Cpath d='M126 23 H114 V35 H106 V47 H118'/%3E%3Cpath d='M35 93 V117 M23 105 H47 M29 99 L41 111 M41 99 L29 111'/%3E%3Cpath d='M92 115 L106 95 L120 115 M106 95 V123 M98 107 L106 101 L114 107'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  background-repeat: repeat;
+}
+/* Grafismos dourados translúcidos no fundo claro */
+.fundo-runas-douradas {
+  position: relative;
+  background-color: #f7f4ec;
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b58524' stroke-width='1.5' stroke-opacity='0.22' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Losango duplo central --%3E%3Cpolygon points='80,18 106,44 80,70 54,44'/%3E%3Cpolygon points='80,28 96,44 80,60 64,44'/%3E%3Ccircle cx='80' cy='44' r='3' fill='%23b58524' fill-opacity='0.18'/%3E%3C!-- Escalonados laterais --%3E%3Cpath d='M16 24 H30 V38 H40 V52 H26'/%3E%3Cpath d='M144 24 H130 V38 H120 V52 H134'/%3E%3C!-- Símbolo de encruzilhada / runa inferior esquerda --%3E%3Cpath d='M42 104 V134 M27 119 H57 M33 110 L51 128 M51 110 L33 128'/%3E%3C!-- Traço geométrico inferior direito --%3E%3Cpath d='M104 132 L120 104 L136 132 M120 104 V140 M110 120 L120 112 L130 120'/%3E%3C!-- Pontos de entalhe --%3E%3Ccircle cx='80' cy='96' r='2' fill='%23b58524' fill-opacity='0.22'/%3E%3Ccircle cx='22' cy='86' r='2' fill='%23b58524' fill-opacity='0.22'/%3E%3Ccircle cx='138' cy='86' r='2' fill='%23b58524' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  background-repeat: repeat;
+}
+body,
+.fundo-runas-douradas {
+  background-color: #f7f4ec;
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b58524' stroke-width='1.5' stroke-opacity='0.24' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='80,18 106,44 80,70 54,44'/%3E%3Cpolygon points='80,28 96,44 80,60 64,44'/%3E%3Ccircle cx='80' cy='44' r='3' fill='%23b58524' fill-opacity='0.2'/%3E%3Cpath d='M16 24 H30 V38 H40 V52 H26'/%3E%3Cpath d='M144 24 H130 V38 H120 V52 H134'/%3E%3Cpath d='M42 104 V134 M27 119 H57 M33 110 L51 128 M51 110 L33 128'/%3E%3Cpath d='M104 132 L120 104 L136 132 M120 104 V140 M110 120 L120 112 L130 120'/%3E%3Ccircle cx='80' cy='96' r='2' fill='%23b58524' fill-opacity='0.24'/%3E%3Ccircle cx='22' cy='86' r='2' fill='%23b58524' fill-opacity='0.24'/%3E%3Ccircle cx='138' cy='86' r='2' fill='%23b58524' fill-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  background-repeat: repeat;
 }
