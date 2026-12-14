@@ -1,64 +1,294 @@
-﻿export const ETNIAS_FALLBACK = [
+﻿const VERSAO_IMG = "v=2";
+
+function comVersao(caminho) {
+  return `${caminho}?${VERSAO_IMG}`;
+}
+
+export const IMAGEM_PADRAO = comVersao("/imagens/xokleng1.png");
+export const IMAGEM_BANNER_PADRAO = comVersao("/imagens/yanomami.png");
+
+export const ETNIAS_FALLBACK = [
   {
     id: 1,
-    nome: 'Xokleng (Laklãnõ)',
-    troncoLinguistico: 'Macro-Jê',
-    regiao: 'Sul',
-    estado: 'Santa Catarina',
-    cultura: 'Arte plumária, cestaria em taquara, pintura corporal com grafismos clânicos e tradição oral transmitida pelos anciãos no Vale do Itajaí.',
-    historia: 'Os Xokleng, autodenominados Laklãnõ ("Povo que vive onde nasce o sol"), são habitantes originários das florestas de araucária e serras atlânticas de Santa Catarina. Historicamente organizados em grupos seminômades e clãs complementares, enfrentaram violentas frentes de colonização e a atuação dos chamados bugreiros entre os séculos XIX e XX. Após o contato oficial em 1914 e a construção da Barragem Norte que inundou suas terras férteis décadas depois, o povo Laklãnõ protagonizou uma forte retomada política, educacional e linguística na Terra Indígena Ibirama-Laklãnõ, mantendo vivos seus cantos, rituais de passagem e o ensino da língua xokleng.',
-    imagemCapaUrl: 'https://imgs.search.brave.com/Xu8sCTpg7jU7_OSMax88jh5Hx6RejQotnjWH5567_Kfk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jb25z/ZXJ2YWNhb3B5cG8u/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDIyLzA2L0lNR181/MTc4LWUxNjU1MjM5/NjI5NjQ4LmpwZw',
+    nome: "Xokleng / Laklãnõ",
+    regiao: "Sul",
+    estado: "Santa Catarina",
+    troncoLinguistico: "Macro-Jê",
+    terrasIndigenas: "Terra Indígena Ibirama-Laklãnõ",
+    populacaoEstimada: "Cerca de 2.300 pessoas em Santa Catarina",
+    historia:
+      "Povo originário com presença histórica no Sul do Brasil, especialmente em Santa Catarina, com forte vínculo territorial e cultural.",
+    imagemUrl: comVersao("/imagens/xokleng1.png"),
+    contribuinteNome: "Acervo Pindorama",
+    contribuinteVinculo: "Pesquisador(a) / Projeto",
+    contribuinteInstituicao: "Tubarão / SC",
   },
   {
     id: 2,
-    nome: 'Guarani Mbya',
-    troncoLinguistico: 'Tupi-Guarani',
-    regiao: 'Sul',
-    estado: 'Santa Catarina, Paraná e Rio Grande do Sul',
-    cultura: 'Espiritualidade centrada na Opy (Casa de Reza), cantos sagrados acompanhados por mbaraká e takuapu, agricultura tradicional de milho avaxi e forte rede de parentesco.',
-    historia: 'Os Guarani Mbya formam um povo profundamente ligado à espiritualidade, à palavra sagrada e à caminhada pelo território atlântico sul-americano (Brasil, Paraguai, Argentina e Uruguai). Guiados pela busca da Yvy Marã Ey (Terra sem Males), organizam suas aldeias ao redor da Opy, onde lideranças espirituais (Xeramõi e Kunhã Karaí) orientam a comunidade através de sonhos, rezas e cantos. Em Santa Catarina e em todo o litoral Sul e Sudeste, preservam a língua guarani como idioma materno, cultivam variedades tradicionais de milho, batata-doce e amendoim e defendem a demarcação de seus territórios ancestrais.',
-    imagemCapaUrl: 'https://imgs.search.brave.com/GK2w7cxq_yaq7cMy-UsKhdtjHon7D7Ts_9CP8G181ds/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTI2/ODQ0NjQ1MS9wdC9m/b3RvL2d1YXJhbmkt/aW5kaWFucy1pbi1h/LXZpbGxhZ2UtaW4t/YnJhemlsLmpwZz9z/PTYxMng2MTImdz0w/Jms9MjAmYz10N1p2/a1N1dW9hV1h0U1dP/ODN0RTVFT3N0eGk=',
+    nome: "Guarani",
+    regiao: "Sul",
+    estado: "SC / PR / RS",
+    troncoLinguistico: "Tupi-Guarani",
+    terrasIndigenas: "TI Morro dos Cavalos, TI Massiambu, TI Rio das Cobras, TI Guarani de Araçaí",
+    populacaoEstimada: "Mais de 85.000 Guarani no Brasil",
+    historia:
+      "Povos presentes no Sul e em outras regiões do Brasil, com língua, espiritualidade e organização comunitária próprias.",
+    imagemUrl: comVersao("/imagens/guarani.png"),
+    contribuinteNome: "Acervo Pindorama",
+    contribuinteVinculo: "Pesquisador(a) / Projeto",
+    contribuinteInstituicao: "Santa Catarina",
   },
   {
     id: 3,
-    nome: 'Kaingang',
-    troncoLinguistico: 'Macro-Jê',
-    regiao: 'Sul',
-    estado: 'Santa Catarina, Paraná, Rio Grande do Sul e São Paulo',
-    cultura: 'Cosmovisão dualista dividida entre as metades clânicas Kamé e Kairu, grafismos geométricos em jenipapo e urucum, artesanato em taquara e ritual do Kikikoi.',
-    historia: 'Um dos povos indígenas mais populosos do Brasil, os Kaingang pertencem ao tronco linguístico Macro-Jê e habitam historicamente os planaltos e pinheirais dos estados de São Paulo, Paraná, Santa Catarina e Rio Grande do Sul. Toda a sua organização social, parentesco e relação com a natureza baseiam-se na dualidade complementar entre as metades Kamé (associada ao sol, à persistência e aos traços abertos/retos) e Kairu (associada à lua, à agilidade e aos traços fechados/circulares). Preservaram sua língua materna e rituais centenários como o Kiki (culto aos mortos), mesmo após séculos de expansão agrícola sobre seus territórios.',
-    imagemCapaUrl: 'https://imgs.search.brave.com/sMjWRXL8onoBr5Hy48yxoIhc4E2psj4MSyHsCXGX8qs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTE2/NzM4NDYxNC9wdC9m/b3RvL2thaW5nYW5n/LWluZGlnZW5vdXMt/cGVvcGxlLWluLWJy/YXppbC5qcGc_cz02/MTJ4NjEyJnc9MCZr/PTIwJmM9N3h6N0t6/b1E3V3A1eW5nM0h5/cDNuV2V6V0B6V0B6/V0B6V0B6V0B6',
+    nome: "Kaingang",
+    regiao: "Sul",
+    estado: "SC / PR / RS / SP",
+    troncoLinguistico: "Macro-Jê",
+    terrasIndigenas: "TI Xapecó, TI Mangueirinha, TI Nonoai, TI Vanuíre",
+    populacaoEstimada: "Cerca de 45.000 pessoas no Brasil",
+    historia:
+      "Um dos povos originários mais populosos do Sul do Brasil, com forte presença territorial e cultural.",
+    imagemUrl: comVersao("/imagens/kaingang.png"),
+    contribuinteNome: "Acervo Pindorama",
+    contribuinteVinculo: "Educador(a)",
+    contribuinteInstituicao: "Região Sul",
   },
   {
     id: 4,
-    nome: 'Yanomami',
-    troncoLinguistico: 'Yanomami',
-    regiao: 'Norte',
-    estado: 'Amazonas e Roraima',
-    cultura: 'Arquitetura comunal circular (Shabono), xamanismo florestal com os espíritos xapiri, profundo conhecimento botânico e manejo agroflorestal na Amazônia.',
-    historia: 'Habitantes das florestas montanhosas e rios da fronteira entre o Brasil (Roraima e Amazonas) e a Venezuela, os Yanomami constituem um conjunto cultural e linguístico de grande diversidade interna, reunidos em comunidades que vivem nas tradicionais Shabono, grandes habitações coletivas circulares abertas para um pátio central. Sua cosmologia compreende a floresta (Urihi) como uma entidade viva dotada de espírito, protegida pela atuação dos xamãs que dialogam com os xapiri para manter o equilíbrio ecológico e impedir a queda do céu. Desde a demarcação da Terra Indígena Yanomami em 1992, lideranças como Davi Kopenawa tornaram-se referências globais na defesa da floresta e contra o garimpo ilegal.',
-    imagemCapaUrl: 'https://imgs.search.brave.com/iAUDL4hxJJW4lbB0P1ML/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jb25z/ZXJ2YWNhb3B5cG8u/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDIxLzA0L1lhbm9t/YW1pLmpwZw',
+    nome: "Pataxó",
+    regiao: "Nordeste",
+    estado: "Bahia / Minas Gerais",
+    troncoLinguistico: "Macro-Jê",
+    terrasIndigenas: "TI Barra Velha, TI Comexatibá, TI Mata Medonha, TI Fazenda Bahiana",
+    populacaoEstimada: "Cerca de 13.500 pessoas",
+    historia:
+      "Povos originários do sul da Bahia com trajetória de resistência, retomada territorial e valorização de saberes ancestrais.",
+    imagemUrl: comVersao("/imagens/pataxo.png"),
+    contribuinteNome: "Acervo Pindorama",
+    contribuinteVinculo: "Pesquisador(a)",
+    contribuinteInstituicao: "Bahia / Brasil",
   },
   {
     id: 5,
-    nome: 'Pataxó',
-    troncoLinguistico: 'Macro-Jê',
-    regiao: 'Nordeste',
-    estado: 'Bahia e Minas Gerais',
-    cultura: 'Canto e dança circular do Awê, esculturas em madeira de manejo sustentável, biojoias de sementes nativas e revitalização ativa da língua Patxôhã.',
-    historia: 'Originários do extremo sul da Bahia, na região histórica de Monte Pascoal, os Pataxó foram um dos primeiros povos a enfrentar o impacto direto da invasão colonial portuguesa em 1500. Após séculos de dispersão forçada, expropriação territorial e o episódio conhecido como Fogo de 51 na aldeia de Barra Velha, os Pataxó reconstruíram suas comunidades na Bahia e em Minas Gerais. Hoje são referência nacional em etnoturismo de base comunitária, educação escolar indígena e no movimento de retomada linguística do Patxôhã ("linguagem de guerreiro"), reconstituído a partir da memória dos anciãos e registros históricos.',
-    imagemCapaUrl: 'https://imgs.search.brave.com/VJ5SeysvqlcrEkX8FZRokhyFJbXiC16RH47cogTdY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jb25z/ZXJ2YWNhb3B5cG8u/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDIwLzA4L1BhdGF4/by5qcGc',
+    nome: "Yanomami",
+    regiao: "Norte",
+    estado: "Amazonas / Roraima",
+    troncoLinguistico: "Yanomami",
+    terrasIndigenas: "Terra Indígena Yanomami",
+    populacaoEstimada: "Cerca de 31.000 pessoas no Brasil",
+    historia:
+      "Povo da Amazônia setentrional com rica cosmologia, línguas próprias e modos de vida integrados à floresta.",
+    imagemUrl: comVersao("/imagens/yanomami.png"),
+    contribuinteNome: "Acervo Pindorama",
+    contribuinteVinculo: "Pesquisador(a)",
+    contribuinteInstituicao: "Amazônia",
   },
-]
+  {
+    id: 6,
+    nome: "Kayapó",
+    regiao: "Centro-Oeste",
+    estado: "Mato Grosso / Pará",
+    troncoLinguistico: "Macro-Jê",
+    terrasIndigenas: "TI Menkragnoti, TI Kayapó, TI Baú, TI Capoto/Jarina",
+    populacaoEstimada: "Cerca de 12.000 pessoas",
+    historia:
+      "Povo Mebêngôkre com ampla presença territorial na Amazônia meridional e no Centro-Oeste, reconhecido pela proteção florestal e organização comunitária.",
+    imagemUrl: comVersao("/imagens/yanomami.png"),
+    contribuinteNome: "Acervo Pindorama",
+    contribuinteVinculo: "Pesquisador(a)",
+    contribuinteInstituicao: "Mato Grosso / Pará",
+  },
+];
 
 export const TERRAS_FALLBACK = [
-  { id: 1, nome: 'Ibirama-Laklãnõ', municipioEstado: 'José Boiteux, Vitor Meireles e Doutor Pedrinho / SC', statusDemarcacao: 'Homologada / Regularizada', areaHectares: 37108, etniaId: 1 },
-  { id: 2, nome: 'Rio dos Pardos', municipioEstado: 'Porto União / SC', statusDemarcacao: 'Homologada / Regularizada', areaHectares: 758, etniaId: 1 },
-  { id: 3, nome: 'Morro dos Cavalos', municipioEstado: 'Palhoça / SC', statusDemarcacao: 'Declarada / Em Demarcação', areaHectares: 1988, etniaId: 2 },
-  { id: 4, nome: 'Mbiguaçu', municipioEstado: 'Biguaçu / SC', statusDemarcacao: 'Homologada / Regularizada', areaHectares: 59, etniaId: 2 },
-  { id: 5, nome: 'Xapecó', municipioEstado: 'Ipuaçu e Entre Rios / SC', statusDemarcacao: 'Homologada / Regularizada', areaHectares: 15623, etniaId: 3 },
-  { id: 6, nome: 'Nonoai', municipioEstado: 'Nonoai e Planalto / RS', statusDemarcacao: 'Homologada / Regularizada', areaHectares: 19830, etniaId: 3 },
-  { id: 7, nome: 'Yanomami', municipioEstado: 'Alto Alegre, Amajari, Caracaraí, Iracema e Mucajaí / RR e AM', statusDemarcacao: 'Homologada / Regularizada', areaHectares: 9664975, etniaId: 4 },
-  { id: 8, nome: 'Barra Velha', municipioEstado: 'Porto Seguro e Prado / BA', statusDemarcacao: 'Homologada / Regularizada', areaHectares: 8627, etniaId: 5 },
-  { id: 9, nome: 'Coroa Vermelha', municipioEstado: 'Santa Cruz Cabrália e Porto Seguro / BA', statusDemarcacao: 'Homologada / Regularizada', areaHectares: 1493, etniaId: 5 },
-]
+  {
+    id: 1,
+    nome: "Terra Indígena Ibirama-Laklãnõ",
+    povo: "Xokleng / Laklãnõ",
+    regiao: "Sul",
+    estado: "Santa Catarina",
+    situacao: "Homologada",
+    descricao: "Território tradicional no Vale do Itajaí ligado ao povo Xokleng / Laklãnõ.",
+    imagemUrl: comVersao("/imagens/xokleng1.png"),
+  },
+  {
+    id: 2,
+    nome: "TI Morro dos Cavalos",
+    povo: "Guarani",
+    regiao: "Sul",
+    estado: "Santa Catarina",
+    situacao: "Homologada",
+    descricao: "Área de ocupação tradicional Guarani Mbya em Palhoça, litoral catarinense.",
+    imagemUrl: comVersao("/imagens/guarani.png"),
+  },
+  {
+    id: 3,
+    nome: "TI Massiambu",
+    povo: "Guarani",
+    regiao: "Sul",
+    estado: "Santa Catarina",
+    situacao: "Em identificação / Delimitação",
+    descricao: "Território de importância espiritual e ecológica Guarani no litoral sul de SC.",
+    imagemUrl: comVersao("/imagens/guarani.png"),
+  },
+  {
+    id: 4,
+    nome: "TI Rio das Cobras",
+    povo: "Guarani",
+    regiao: "Sul",
+    estado: "Paraná",
+    situacao: "Regularizada",
+    descricao: "Terra indígena no Paraná com presença de comunidades Guarani e Kaingang.",
+    imagemUrl: comVersao("/imagens/guarani.png"),
+  },
+  {
+    id: 5,
+    nome: "TI Xapecó",
+    povo: "Kaingang",
+    regiao: "Sul",
+    estado: "Santa Catarina",
+    situacao: "Regularizada",
+    descricao: "Território tradicional Kaingang no Oeste catarinense.",
+    imagemUrl: comVersao("/imagens/kaingang.png"),
+  },
+  {
+    id: 6,
+    nome: "TI Mangueirinha",
+    povo: "Kaingang",
+    regiao: "Sul",
+    estado: "Paraná",
+    situacao: "Regularizada",
+    descricao: "Área indígena no sudoeste do Paraná com forte presença Kaingang.",
+    imagemUrl: comVersao("/imagens/kaingang.png"),
+  },
+  {
+    id: 7,
+    nome: "TI Nonoai",
+    povo: "Kaingang",
+    regiao: "Sul",
+    estado: "Rio Grande do Sul",
+    situacao: "Regularizada",
+    descricao: "Território histórico Kaingang no norte do Rio Grande do Sul.",
+    imagemUrl: comVersao("/imagens/kaingang.png"),
+  },
+  {
+    id: 8,
+    nome: "TI Barra Velha",
+    povo: "Pataxó",
+    regiao: "Nordeste",
+    estado: "Bahia",
+    situacao: "Homologada",
+    descricao: "Território tradicional Pataxó ligado à região do Monte Pascoal, na Bahia.",
+    imagemUrl: comVersao("/imagens/pataxo.png"),
+  },
+  {
+    id: 9,
+    nome: "TI Comexatibá",
+    povo: "Pataxó",
+    regiao: "Nordeste",
+    estado: "Bahia",
+    situacao: "Em processo de regularização",
+    descricao: "Área no sul da Bahia vinculada às comunidades Pataxó.",
+    imagemUrl: comVersao("/imagens/pataxo.png"),
+  },
+  {
+    id: 10,
+    nome: "TI Mata Medonha",
+    povo: "Pataxó",
+    regiao: "Nordeste",
+    estado: "Bahia",
+    situacao: "Declarada",
+    descricao: "Território Pataxó na região de Santa Cruz Cabrália / Porto Seguro, Bahia.",
+    imagemUrl: comVersao("/imagens/pataxo.png"),
+  },
+  {
+    id: 11,
+    nome: "Terra Indígena Yanomami",
+    povo: "Yanomami",
+    regiao: "Norte",
+    estado: "Amazonas / Roraima",
+    situacao: "Homologada",
+    descricao: "Extensa área de proteção ambiental e sociocultural na Amazônia setentrional.",
+    imagemUrl: comVersao("/imagens/yanomami.png"),
+  },
+  {
+    id: 12,
+    nome: "TI Menkragnoti",
+    povo: "Kayapó",
+    regiao: "Centro-Oeste",
+    estado: "Pará",
+    situacao: "Homologada",
+    descricao: "Território indígena protegido vinculado ao povo Kayapó / Mebêngôkre.",
+    imagemUrl: comVersao("/imagens/yanomami.png"),
+  },
+  {
+    id: 13,
+    nome: "TI Kayapó",
+    povo: "Kayapó",
+    regiao: "Centro-Oeste",
+    estado: "Pará",
+    situacao: "Homologada",
+    descricao: "Extensa terra indígena no sul do Pará habitada pelo povo Kayapó.",
+    imagemUrl: comVersao("/imagens/yanomami.png"),
+  },
+  {
+    id: 14,
+    nome: "TI Capoto/Jarina",
+    povo: "Kayapó",
+    regiao: "Centro-Oeste",
+    estado: "Mato Grosso",
+    situacao: "Homologada",
+    descricao: "Território no Mato Grosso associado ao povo Kayapó.",
+    imagemUrl: comVersao("/imagens/yanomami.png"),
+  },
+];
+
+export const CONTRIBUINTES_INICIAIS = [];
+
+export function resolverImagemEtnia(item, tipo = "etnia") {
+  const candidato =
+    item?.imagemUrl || item?.imagem || item?.urlImagem || item?.foto || "";
+
+  if (typeof candidato === "string" && candidato.trim() !== "") {
+    if (
+      candidato.startsWith("data:image/") ||
+      candidato.startsWith("http://") ||
+      candidato.startsWith("https://")
+    ) {
+      return candidato;
+    }
+    if (candidato.startsWith("/imagens/")) {
+      return candidato.includes("v=")
+        ? candidato
+        : `${candidato}${candidato.includes("?") ? "&" : "?"}${VERSAO_IMG}`;
+    }
+  }
+
+  const nome = String(item?.nome || "").toLowerCase();
+  if (nome.includes("xokleng") || nome.includes("laklãnõ")) {
+    return comVersao("/imagens/xokleng1.png");
+  }
+  if (nome.includes("guarani")) {
+    return comVersao("/imagens/guarani.png");
+  }
+  if (nome.includes("kaingang")) {
+    return comVersao("/imagens/kaingang.png");
+  }
+  if (nome.includes("pataxó") || nome.includes("pataxo")) {
+    return comVersao("/imagens/pataxo.png");
+  }
+  if (nome.includes("yanomami") || nome.includes("kayapó") || nome.includes("kayapo")) {
+    return comVersao("/imagens/yanomami.png");
+  }
+
+  return tipo === "terra"
+    ? comVersao("/imagens/guarani.png")
+    : IMAGEM_PADRAO;
+}
+
+export function aplicarFallbackImagemEtnia(event, item, tipo = "etnia") {
+  const img = event.currentTarget;
+  if (!img || img.dataset.fallbackApplied === "true") return;
+  img.dataset.fallbackApplied = "true";
+  img.src = resolverImagemEtnia(item, tipo);
+}

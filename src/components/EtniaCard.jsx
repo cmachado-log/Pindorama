@@ -1,4 +1,12 @@
-﻿export function EtniaCard({ etnia, onEditar, onExcluir, onVerDetalhes }) {
+﻿import { resolverImagemEtnia, aplicarFallbackImagemEtnia } from '../data/acervoFallback'
+
+export function EtniaCard({ etnia, onVerDetalhes }) {
+  const srcImagem = resolverImagemEtnia(etnia)
+  const temTerra =
+    etnia.terrasIndigenas &&
+    String(etnia.terrasIndigenas).trim() !== '' &&
+    String(etnia.terrasIndigenas).trim().toLowerCase() !== 'não sei'
+
   return (
     <article
       className="painel-etnia"
@@ -16,9 +24,9 @@
         boxShadow: '0 18px 40px rgba(22, 42, 30, 0.22)',
       }}
     >
-      {etnia.imagemCapaUrl && (
+      {srcImagem && (
         <img
-          src={etnia.imagemCapaUrl}
+          src={srcImagem}
           alt={`Cultura ${etnia.nome}`}
           style={{
             position: 'absolute',
@@ -29,9 +37,7 @@
             objectPosition: 'center 25%',
             zIndex: 0,
           }}
-          onError={(e) => {
-            e.currentTarget.style.display = 'none'
-          }}
+          onError={(e) => aplicarFallbackImagemEtnia(e, etnia)}
         />
       )}
 
@@ -45,51 +51,6 @@
           pointerEvents: 'none',
         }}
       />
-
-      <div
-        style={{
-          position: 'absolute',
-          top: '1.25rem',
-          right: '1.25rem',
-          zIndex: 3,
-          display: 'flex',
-          gap: '0.5rem',
-        }}
-      >
-        <button
-          type="button"
-          onClick={() => onEditar(etnia)}
-          style={{
-            background: 'rgba(13, 26, 18, 0.72)',
-            backdropFilter: 'blur(6px)',
-            color: '#faf6ee',
-            border: '1px solid rgba(250, 246, 238, 0.3)',
-            padding: '0.45rem 0.95rem',
-            borderRadius: '999px',
-            fontSize: '0.82rem',
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          Editar
-        </button>
-        <button
-          type="button"
-          onClick={() => onExcluir(etnia.id)}
-          style={{
-            background: 'rgba(216, 100, 58, 0.9)',
-            color: '#ffffff',
-            border: 'none',
-            padding: '0.45rem 0.95rem',
-            borderRadius: '999px',
-            fontSize: '0.82rem',
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          Remover
-        </button>
-      </div>
 
       <div
         style={{
@@ -130,6 +91,21 @@
           >
             Tronco {etnia.troncoLinguistico}
           </span>
+          {temTerra && (
+            <span
+              style={{
+                background: 'rgba(216, 100, 58, 0.28)',
+                border: '1px solid rgba(216, 100, 58, 0.6)',
+                color: '#ffd2c2',
+                padding: '0.3rem 0.85rem',
+                borderRadius: '999px',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+              }}
+            >
+              {etnia.terrasIndigenas}
+            </span>
+          )}
         </div>
 
         <h2
@@ -158,6 +134,17 @@
         >
           {etnia.historia}
         </p>
+
+        {etnia.contribuinteNome && (
+          <span
+            style={{
+              fontSize: '0.82rem',
+              color: 'rgba(250, 246, 238, 0.78)',
+            }}
+          >
+            Contribuinte: <strong>{etnia.contribuinteNome}</strong>
+          </span>
+        )}
 
         <button
           type="button"

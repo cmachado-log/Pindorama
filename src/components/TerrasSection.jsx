@@ -1,6 +1,8 @@
 ﻿import { useState, useEffect, useMemo } from 'react'
 import { TERRAS_FALLBACK } from '../data/acervoFallback'
 
+const STORAGE_TERRAS_KEY = 'pindorama_terras_v1'
+
 const LEIS_PROTECAO = [
   {
     sigla: 'CF/88 • Artigos 231 e 232',
@@ -28,7 +30,18 @@ const LEIS_PROTECAO = [
   },
 ]
 
-export function TerrasSection({ etnias = [] }) {
+function lerTerrasSalvas() {
+  try {
+    const raw = localStorage.getItem(STORAGE_TERRAS_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+export function TerrasSection({ etnias = [], terras = [] }) {
   const [terrasBanco, setTerrasBanco] = useState([])
   const [filtroPovo, setFiltroPovo] = useState('TODOS')
   const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 768)
@@ -40,26 +53,107 @@ export function TerrasSection({ etnias = [] }) {
   }, [])
 
   useEffect(() => {
-    fetch('http://localhost:8080/terras')
+    const locais = terras.length > 0 ? terras : lerTerrasSalvas()
+    const baseInicial = locais.length > 0 ? locais : TERRAS_FALLBACK
+    setTerrasBanco(baseInicial)
+
+    const apiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+    if (!apiUrl) return
+
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 2000)
+
+    fetch(`${apiUrl}/terras`, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : []))
       .then((dados) => {
-        if (Array.isArray(dados) && dados.length > 0) setTerrasBanco(dados); else setTerrasBanco(TERRAS_FALLBACK)
+        clearTimeout(timer)
+        if (Array.isArray(dados) && dados.length > 0) {
+          setTerrasBanco(dados)
+        }
       })
-      .catch(() => setTerrasBanco(TERRAS_FALLBACK))
-  }, [])
+      .catch(() => {
+        clearTimeout(timer)
+      })
+
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [terras])
 
   const listaTerras = useMemo(() => {
     const mapaEtnias = new Map(etnias.map((e) => [e.id, e]))
-    return terrasBanco.map((t) => {
-      const povo = t.etnia || mapaEtnias.get(t.etniaId) || {}
-      return {
-        ...t,
-        nomeLimpo: (t.nome || '').replace(/^TI\s+/i, '').trim(),
-        povoNome: povo.nome || 'Povo Originário',
-        regiao: povo.regiao || '',
+    const combinadas = []
+    const vistas = new Set()
+
+    const adicionarTerra = (item, povoFallback = '', estadoFallback = '', regiaoFallback = '') => {
+      const nomeOriginal = String(item?.nome || '').trim()
+      if (!nomeOriginal || nomeOriginal.toLowerCase() === 'não sei') return
+
+      const chave = nomeOriginal.toLowerCase()
+      if (vistas.has(chave)) return
+      vistas.add(chave)
+
+      const povoObj = item?.etnia || mapaEtnias.get(item?.etniaId) || {}
+      const povoNome =
+        item?.povo || povoObj?.nome || povoFallback || 'Povo Originário'
+
+      combinadas.push({
+        id: item?.id || `terra-${chave}`,
+        nome: nomeOriginal,
+        nomeLimpo: nomeOriginal.replace(/^TI\s+/i, '').trim() || nomeOriginal,
+        povoNome,
+        regiao: item?.regiao || povoObj?.regiao || regiaoFallback || '',
+        municipioEstado:
+          item?.municipioEstado ||
+          item?.estado ||
+          povoObj?.estado ||
+          estadoFallback ||
+          'Não sei',
+        statusDemarcacao:
+          item?.statusDemarcacao || item?.situacao || 'Registrada no Acervo',
+        areaHectares: item?.areaHectares || '',
+        descricao: item?.descricao || '',
+      })
+    }
+
+    const locaisAtuais = terras.length > 0 ? terras : lerTerrasSalvas()
+    for (const t of locaisAtuais) {
+      adicionarTerra(t)
+    }
+
+    for (const t of terrasBanco) {
+      adicionarTerra(t)
+    }
+
+    for (const t of TERRAS_FALLBACK) {
+      adicionarTerra(t)
+    }
+
+    for (const etnia of etnias) {
+      if (
+        etnia?.terrasIndigenas &&
+        String(etnia.terrasIndigenas).trim() !== '' &&
+        String(etnia.terrasIndigenas).trim().toLowerCase() !== 'não sei'
+      ) {
+        const partes = String(etnia.terrasIndigenas)
+          .split(',')
+          .map((p) => p.trim())
+          .filter((p) => p && p.toLowerCase() !== 'não sei')
+
+        for (const parte of partes) {
+          adicionarTerra(
+            { nome: parte },
+            etnia.nome,
+            etnia.estado,
+            etnia.regiao
+          )
+        }
       }
-    })
-  }, [terrasBanco, etnias])
+    }
+
+    return combinadas
+  }, [terrasBanco, terras, etnias])
 
   const povosFiltro = useMemo(() => {
     const nomes = new Set(listaTerras.map((t) => t.povoNome))
@@ -79,7 +173,6 @@ export function TerrasSection({ etnias = [] }) {
         padding: isMobile ? '1.5rem 1rem 4rem' : '2.5rem 1.5rem 5rem',
       }}
     >
-      {/* 1. CABEÇALHO TERRAS INDÍGENAS */}
       <div
         style={{
           background: '#162a1e',
@@ -116,7 +209,6 @@ export function TerrasSection({ etnias = [] }) {
         </p>
       </div>
 
-      {/* 2. AVISO DE ACESSO E VISITAÇÃO + LINK DIRETO PARA AS LEIS */}
       <div
         style={{
           background: '#fdf3e7',
@@ -168,7 +260,6 @@ export function TerrasSection({ etnias = [] }) {
         </a>
       </div>
 
-      {/* 3. LISTAGEM DOS TERRITÓRIOS CATALOGADOS LOGO EM SEGUIDA */}
       <div style={{ marginBottom: '3.25rem' }}>
         <div
           style={{
@@ -311,7 +402,6 @@ export function TerrasSection({ etnias = [] }) {
         </div>
       </div>
 
-      {/* 4. LEGISLAÇÃO E DIREITOS CONSTITUCIONAIS NO FINAL */}
       <div id="legislacao-indigena" style={{ scrollMarginTop: '2rem' }}>
         <h2
           style={{

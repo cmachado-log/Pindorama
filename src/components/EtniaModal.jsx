@@ -1,4 +1,8 @@
-﻿import { useState, useEffect } from 'react'
+﻿import { useState, useEffect, useMemo } from 'react'
+import { resolverImagemEtnia, aplicarFallbackImagemEtnia } from '../data/acervoFallback'
+import { SugestaoForm } from './SugestaoForm'
+
+const STORAGE_TERRAS_KEY = 'pindorama_terras_v1'
 
 const ACERVO_COMPLEMENTAR = {
   xokleng: {
@@ -6,7 +10,6 @@ const ACERVO_COMPLEMENTAR = {
     marker: '-26.9245,-49.6122',
     localReferencia: 'Vale do Itajaí • José Boiteux, Vitor Meireles e Doutor Pedrinho / SC',
     populacaoEstimada: 'Cerca de 2.300 pessoas em Santa Catarina',
-    organizacaoSocial: 'Divisão tradicional em clãs e metades cerimoniais com forte transmissão oral pelos anciãos.',
     curiosidades: [
       {
         titulo: 'Autodenominação Laklãnõ',
@@ -31,7 +34,6 @@ const ACERVO_COMPLEMENTAR = {
     marker: '-27.7689,-48.6361',
     localReferencia: 'Litoral e Encostas Atlânticas • Palhoça / SC e Sul-Sudeste',
     populacaoEstimada: 'Mais de 85.000 Guarani no Brasil',
-    organizacaoSocial: 'Comunidades articuladas em redes de parentesco (tekoa) guiadas por lideranças espirituais (Xeramõi e Kunhã Karaí).',
     curiosidades: [
       {
         titulo: 'A Busca pela Yvy Marã Ey',
@@ -56,7 +58,6 @@ const ACERVO_COMPLEMENTAR = {
     marker: '-26.8542,-52.4958',
     localReferencia: 'Oeste Catarinense e Planalto Meridional • Ipuaçu / SC',
     populacaoEstimada: 'Cerca de 45.000 pessoas (um dos 5 maiores povos do Brasil)',
-    organizacaoSocial: 'Sociedade dualista estruturada nas metades exogâmicas Kamé e Kairu, que definem casamentos, nomes e papéis rituais.',
     curiosidades: [
       {
         titulo: 'Metades Clânicas Kamé e Kairu',
@@ -81,7 +82,6 @@ const ACERVO_COMPLEMENTAR = {
     marker: '2.8235,-63.2514',
     localReferencia: 'Floresta Amazônica • Roraima e Amazonas',
     populacaoEstimada: 'Cerca de 31.000 pessoas no Brasil',
-    organizacaoSocial: 'Comunidades autônomas organizadas em grandes casas coletivas circulares (Shabono), articuladas por alianças intercomunitárias.',
     curiosidades: [
       {
         titulo: 'O Shabono (Casa Coletiva)',
@@ -106,7 +106,6 @@ const ACERVO_COMPLEMENTAR = {
     marker: '-16.8764,-39.1381',
     localReferencia: 'Costa do Descobrimento • Porto Seguro e Prado / BA',
     populacaoEstimada: 'Cerca de 13.500 pessoas (Bahia e Minas Gerais)',
-    organizacaoSocial: 'Aldeias articuladas por conselhos de caciques, lideranças jovens e movimentos de educadores indígenas.',
     curiosidades: [
       {
         titulo: 'Retomada da Língua Patxôhã',
@@ -130,18 +129,49 @@ const ACERVO_COMPLEMENTAR = {
 
 function obterDadosComplementares(etnia) {
   const nomeNorm = (etnia?.nome || '').toLowerCase()
-  if (nomeNorm.includes('xokleng') || nomeNorm.includes('laklãnõ')) return ACERVO_COMPLEMENTAR.xokleng
-  if (nomeNorm.includes('guarani')) return ACERVO_COMPLEMENTAR.guarani
-  if (nomeNorm.includes('kaingang')) return ACERVO_COMPLEMENTAR.kaingang
-  if (nomeNorm.includes('yanomami')) return ACERVO_COMPLEMENTAR.yanomami
-  if (nomeNorm.includes('patax')) return ACERVO_COMPLEMENTAR.pataxo
+  const popCadastrada =
+    etnia?.populacaoEstimada &&
+    String(etnia.populacaoEstimada).trim() !== '' &&
+    String(etnia.populacaoEstimada).trim().toLowerCase() !== 'não sei'
+      ? etnia.populacaoEstimada
+      : null
+
+  if (nomeNorm.includes('xokleng') || nomeNorm.includes('laklãnõ')) {
+    return {
+      ...ACERVO_COMPLEMENTAR.xokleng,
+      populacaoEstimada: popCadastrada || ACERVO_COMPLEMENTAR.xokleng.populacaoEstimada,
+    }
+  }
+  if (nomeNorm.includes('guarani')) {
+    return {
+      ...ACERVO_COMPLEMENTAR.guarani,
+      populacaoEstimada: popCadastrada || ACERVO_COMPLEMENTAR.guarani.populacaoEstimada,
+    }
+  }
+  if (nomeNorm.includes('kaingang')) {
+    return {
+      ...ACERVO_COMPLEMENTAR.kaingang,
+      populacaoEstimada: popCadastrada || ACERVO_COMPLEMENTAR.kaingang.populacaoEstimada,
+    }
+  }
+  if (nomeNorm.includes('yanomami')) {
+    return {
+      ...ACERVO_COMPLEMENTAR.yanomami,
+      populacaoEstimada: popCadastrada || ACERVO_COMPLEMENTAR.yanomami.populacaoEstimada,
+    }
+  }
+  if (nomeNorm.includes('patax')) {
+    return {
+      ...ACERVO_COMPLEMENTAR.pataxo,
+      populacaoEstimada: popCadastrada || ACERVO_COMPLEMENTAR.pataxo.populacaoEstimada,
+    }
+  }
 
   return {
     bbox: '-58.0,-25.0,-42.0,-8.0',
     marker: '-14.2350,-51.9253',
     localReferencia: `${etnia?.regiao || 'Brasil'} • ${etnia?.estado || 'Território Originário'}`,
-    populacaoEstimada: 'Registrado no Acervo Pindorama',
-    organizacaoSocial: 'Organização comunitária baseada na transmissão oral de saberes e vínculo ancestral com o território.',
+    populacaoEstimada: popCadastrada || 'População não informada',
     curiosidades: [
       {
         titulo: 'Patrimônio Cultural Vivo',
@@ -155,8 +185,19 @@ function obterDadosComplementares(etnia) {
   }
 }
 
-export function EtniaModal({ etnia, onFechar }) {
-  const [terrasRelacionadas, setTerrasRelacionadas] = useState([])
+function lerTerrasLocaisModal() {
+  try {
+    const raw = localStorage.getItem(STORAGE_TERRAS_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+export function EtniaModal({ etnia, onFechar, onEnviarSugestao }) {
+  const [terrasBanco, setTerrasBanco] = useState([])
   const [glossarioRelacionado, setGlossarioRelacionado] = useState([])
 
   useEffect(() => {
@@ -164,28 +205,100 @@ export function EtniaModal({ etnia, onFechar }) {
 
     document.body.style.overflow = 'hidden'
 
-    fetch('http://localhost:8080/terras')
-      .then((res) => res.json())
-      .then((dados) => {
-        setTerrasRelacionadas(dados.filter((t) => t.etnia?.id === etnia.id))
-      })
-      .catch(() => setTerrasRelacionadas([]))
+    const apiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+    if (apiUrl) {
+      fetch(`${apiUrl}/terras`)
+        .then((res) => (res.ok ? res.json() : []))
+        .then((dados) => {
+          if (Array.isArray(dados)) {
+            setTerrasBanco(dados.filter((t) => t.etnia?.id === etnia.id || t.etniaId === etnia.id))
+          }
+        })
+        .catch(() => setTerrasBanco([]))
 
-    fetch('http://localhost:8080/glossario')
-      .then((res) => res.json())
-      .then((dados) => {
-        setGlossarioRelacionado(dados.filter((g) => g.etnia?.id === etnia.id))
-      })
-      .catch(() => setGlossarioRelacionado([]))
+      fetch(`${apiUrl}/glossario`)
+        .then((res) => (res.ok ? res.json() : []))
+        .then((dados) => {
+          if (Array.isArray(dados)) {
+            setGlossarioRelacionado(dados.filter((g) => g.etnia?.id === etnia.id || g.etniaId === etnia.id))
+          }
+        })
+        .catch(() => setGlossarioRelacionado([]))
+    }
 
     return () => {
       document.body.style.overflow = ''
     }
   }, [etnia])
 
+  const terrasRelacionadas = useMemo(() => {
+    if (!etnia) return []
+    const itens = []
+    const vistos = new Set()
+
+    const adicionar = (nomeTerra, municipioEstado, situacaoJuridica, areaHectares) => {
+      const limpo = String(nomeTerra || '').trim()
+      if (!limpo || limpo.toLowerCase() === 'não sei') return
+      const chave = limpo.toLowerCase()
+      if (vistos.has(chave)) return
+      vistos.add(chave)
+
+      itens.push({
+        id: `terra-modal-${chave}`,
+        nome: limpo,
+        municipioEstado: municipioEstado || etnia.estado || 'Brasil',
+        situacaoJuridica: situacaoJuridica || 'Registrada no Acervo',
+        areaHectares: areaHectares || '',
+      })
+    }
+
+    if (
+      etnia.terrasIndigenas &&
+      String(etnia.terrasIndigenas).trim() !== '' &&
+      String(etnia.terrasIndigenas).trim().toLowerCase() !== 'não sei'
+    ) {
+      const partes = String(etnia.terrasIndigenas)
+        .split(',')
+        .map((p) => p.trim())
+        .filter((p) => p && p.toLowerCase() !== 'não sei')
+      for (const parte of partes) {
+        adicionar(parte, etnia.estado, 'Vinculada ao Povo')
+      }
+    }
+
+    const locais = lerTerrasLocaisModal()
+    for (const t of locais) {
+      const mesmoPovo =
+        String(t?.povo || '').toLowerCase() === String(etnia.nome || '').toLowerCase()
+      const jaCitada =
+        etnia.terrasIndigenas &&
+        String(etnia.terrasIndigenas).toLowerCase().includes(String(t?.nome || '').toLowerCase())
+      if (mesmoPovo || jaCitada) {
+        adicionar(
+          t.nome,
+          t.municipioEstado || t.estado || etnia.estado,
+          t.statusDemarcacao || t.situacao || 'Registrada no Acervo',
+          t.areaHectares
+        )
+      }
+    }
+
+    for (const t of terrasBanco) {
+      adicionar(
+        t.nome,
+        t.municipioEstado || t.estado || etnia.estado,
+        t.statusDemarcacao || t.situacaoJuridica || 'Registrada no Acervo',
+        t.areaHectares
+      )
+    }
+
+    return itens
+  }, [etnia, terrasBanco])
+
   if (!etnia) return null
 
   const infoExtra = obterDadosComplementares(etnia)
+  const srcCapa = resolverImagemEtnia(etnia)
   const buscaMapa = encodeURIComponent(
     terrasRelacionadas[0]?.nome
       ? `${terrasRelacionadas[0].nome}, ${etnia.estado}, Brasil`
@@ -261,10 +374,11 @@ export function EtniaModal({ etnia, onFechar }) {
           overflow: 'hidden',
         }}
       >
-        {etnia.imagemCapaUrl && (
+        {srcCapa && (
           <img
-            src={etnia.imagemCapaUrl}
+            src={srcCapa}
             alt={etnia.nome}
+            onError={(e) => aplicarFallbackImagemEtnia(e, etnia)}
             style={{
               position: 'absolute',
               inset: 0,
@@ -397,24 +511,9 @@ export function EtniaModal({ etnia, onFechar }) {
             <h2 style={{ fontSize: '1.65rem', margin: '0.35rem 0 1rem', color: '#162a1e' }}>
               História e Identidade
             </h2>
-            <p style={{ fontSize: '1.05rem', lineHeight: 1.85, color: '#2b3f33', margin: '0 0 1.25rem 0' }}>
+            <p style={{ fontSize: '1.05rem', lineHeight: 1.85, color: '#2b3f33', margin: 0 }}>
               {etnia.historia}
             </p>
-            <div
-              style={{
-                background: '#faf6ee',
-                padding: '1.1rem 1.3rem',
-                borderRadius: '14px',
-                border: '1px solid rgba(22, 42, 30, 0.08)',
-              }}
-            >
-              <strong style={{ display: 'block', fontSize: '0.88rem', color: '#162a1e', marginBottom: '0.25rem' }}>
-                Organização Social &amp; Cosmovisão
-              </strong>
-              <span style={{ fontSize: '0.94rem', color: '#384a3e', lineHeight: 1.6 }}>
-                {infoExtra.organizacaoSocial}
-              </span>
-            </div>
           </section>
 
           <section>
@@ -568,7 +667,7 @@ export function EtniaModal({ etnia, onFechar }) {
                 color: '#3d4f43',
               }}
             >
-              <a href={`https://www.google.com/maps/search/?api=1&query=${buscaMapa}`} target="_blank" rel="noreferrer" style={{ color: "#d8643a", fontWeight: 700, textDecoration: "none" }}>Abrir localização completa no Google Maps ↗</a>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${buscaMapa}`} target="_blank" rel="noreferrer" style={{ color: '#d8643a', fontWeight: 700, textDecoration: 'none' }}>Abrir localização completa no Google Maps ↗</a>
             </div>
           </div>
 
@@ -652,6 +751,16 @@ export function EtniaModal({ etnia, onFechar }) {
               </div>
             )}
           </div>
+
+          {onEnviarSugestao && (
+            <SugestaoForm
+              compacto
+              povoFixo={etnia.nome}
+              tituloBloco={`Sugestão sobre ${etnia.nome}`}
+              subtituloBloco="Deixe seu nome e um comentário com sugestão ou atualização para este dossiê. O envio não aparece instantaneamente: um membro da equipe do site irá analisar e aprovar o registro."
+              onEnviarSugestao={onEnviarSugestao}
+            />
+          )}
         </aside>
       </main>
     </div>

@@ -1,9 +1,18 @@
 ﻿import { useState, useEffect } from 'react'
+import {
+  ETNIAS_FALLBACK,
+  resolverImagemEtnia,
+  aplicarFallbackImagemEtnia,
+} from '../data/acervoFallback'
+
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 
 export function Hero({ totalEtnias, etnias = [], onAbrirCadastro }) {
   const [indiceSlide, setIndiceSlide] = useState(0)
   const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 900)
-  const [etniasInternas, setEtniasInternas] = useState([])
+  const [etniasInternas, setEtniasInternas] = useState(() =>
+    etnias && etnias.length > 0 ? etnias : ETNIAS_FALLBACK
+  )
 
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth <= 900)
@@ -11,21 +20,47 @@ export function Hero({ totalEtnias, etnias = [], onAbrirCadastro }) {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  // Se App.jsx não passar a lista de etnias, busca direto da API para o slideshow sempre funcionar
   useEffect(() => {
     if (etnias && etnias.length > 0) {
       setEtniasInternas(etnias)
       return
     }
-    fetch('http://localhost:8080/etnias')
-      .then((res) => (res.ok ? res.json() : []))
+
+    if (!API_BASE_URL) {
+      setEtniasInternas(ETNIAS_FALLBACK)
+      return
+    }
+
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 2500)
+
+    fetch(`${API_BASE_URL}/etnias`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((dados) => {
-        if (Array.isArray(dados)) setEtniasInternas(dados)
+        clearTimeout(timer)
+        if (Array.isArray(dados) && dados.length > 0) {
+          setEtniasInternas(dados)
+        } else {
+          setEtniasInternas(ETNIAS_FALLBACK)
+        }
       })
-      .catch(() => {})
+      .catch(() => {
+        clearTimeout(timer)
+        setEtniasInternas(ETNIAS_FALLBACK)
+      })
+
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
   }, [etnias])
 
-  const slides = etniasInternas.filter((e) => e.imagemCapaUrl)
+  const slides = etniasInternas
+    .map((item) => ({
+      ...item,
+      imagemResolvida: resolverImagemEtnia(item),
+    }))
+    .filter((item) => Boolean(item.imagemResolvida))
 
   useEffect(() => {
     if (slides.length <= 1) return
@@ -35,7 +70,7 @@ export function Hero({ totalEtnias, etnias = [], onAbrirCadastro }) {
     return () => clearInterval(timer)
   }, [slides.length])
 
-  const slideAtual = slides[indiceSlide]
+  const slideAtual = slides[indiceSlide] || slides[0]
 
   return (
     <section
@@ -46,22 +81,34 @@ export function Hero({ totalEtnias, etnias = [], onAbrirCadastro }) {
         padding: isMobile ? '2rem 1.2rem 2.6rem' : undefined,
       }}
     >
-      {/* NO CELULAR: IMAGEM COBRE TODO O FUNDO VERDE COM OPACIDADE BAIXA */}
+      <div className="hero-gif-camada" aria-hidden="true">
+        <img
+          src="/hero/pindorama_floresta_hero_loop.gif?v=2"
+          alt=""
+          className="hero-gif-fundo"
+          onError={(e) => {
+            e.currentTarget.parentElement.style.display = 'none'
+          }}
+        />
+        <div className="hero-gif-veio" />
+      </div>
+
       {isMobile && slideAtual && (
         <>
           <img
-            src={slideAtual.imagemCapaUrl}
+            src={slideAtual.imagemResolvida}
             alt={slideAtual.nome}
+            onError={(e) => aplicarFallbackImagemEtnia(e, slideAtual)}
             style={{
               position: 'absolute',
               inset: 0,
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              opacity: 0.28,
+              opacity: 0.42,
               pointerEvents: 'none',
               transition: 'opacity 0.6s ease',
-              zIndex: 0,
+              zIndex: 1,
             }}
           />
           <div
@@ -69,9 +116,9 @@ export function Hero({ totalEtnias, etnias = [], onAbrirCadastro }) {
               position: 'absolute',
               inset: 0,
               background:
-                'linear-gradient(180deg, rgba(22, 42, 30, 0.72) 0%, rgba(22, 42, 30, 0.88) 100%)',
+                'linear-gradient(180deg, rgba(22, 42, 30, 0.58) 0%, rgba(22, 42, 30, 0.78) 100%)',
               pointerEvents: 'none',
-              zIndex: 0,
+              zIndex: 1,
             }}
           />
         </>
@@ -81,7 +128,7 @@ export function Hero({ totalEtnias, etnias = [], onAbrirCadastro }) {
         className="hero-inner"
         style={{
           position: 'relative',
-          zIndex: 1,
+          zIndex: 2,
           display: 'flex',
           flexDirection: isMobile ? 'column' : 'row',
           alignItems: isMobile ? 'stretch' : 'center',
@@ -160,7 +207,6 @@ export function Hero({ totalEtnias, etnias = [], onAbrirCadastro }) {
           </div>
         </div>
 
-        {/* NO DESKTOP: CARD FOTOGRÁFICO À DIREITA */}
         {!isMobile && (
           <div
             className="hero-ilustracao"
@@ -184,8 +230,9 @@ export function Hero({ totalEtnias, etnias = [], onAbrirCadastro }) {
               {slideAtual ? (
                 <>
                   <img
-                    src={slideAtual.imagemCapaUrl}
+                    src={slideAtual.imagemResolvida}
                     alt={slideAtual.nome}
+                    onError={(e) => aplicarFallbackImagemEtnia(e, slideAtual)}
                     style={{
                       width: '100%',
                       height: '330px',

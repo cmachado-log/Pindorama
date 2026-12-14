@@ -6,14 +6,28 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
-body {
+body,
+.fundo-runas-douradas {
   font-family: 'Nunito', sans-serif;
-  background-color: #faf6ee;
+  background-color: #f7f4ec;
   color: #162a1e;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b58524' stroke-width='1.5' stroke-opacity='0.24' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='80,18 106,44 80,70 54,44'/%3E%3Cpolygon points='80,28 96,44 80,60 64,44'/%3E%3Ccircle cx='80' cy='44' r='3' fill='%23b58524' fill-opacity='0.2'/%3E%3Cpath d='M16 24 H30 V38 H40 V52 H26'/%3E%3Cpath d='M144 24 H130 V38 H120 V52 H134'/%3E%3Cpath d='M42 104 V134 M27 119 H57 M33 110 L51 128 M51 110 L33 128'/%3E%3Cpath d='M104 132 L120 104 L136 132 M120 104 V140 M110 120 L120 112 L130 120'/%3E%3Ccircle cx='80' cy='96' r='2' fill='%23b58524' fill-opacity='0.24'/%3E%3Ccircle cx='22' cy='86' r='2' fill='%23b58524' fill-opacity='0.24'/%3E%3Ccircle cx='138' cy='86' r='2' fill='%23b58524' fill-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  background-repeat: repeat;
+}
+
+img,
+iframe,
+svg {
+  max-width: 100%;
 }
 
 .app-wrapper {
@@ -109,11 +123,59 @@ body {
 }
 
 /* ================= HERO NA PALETA DA LOGO ================= */
-.hero-org {
+.hero-org,
+.hero-verde-pindorama {
   background: linear-gradient(180deg, #162a1e 0%, #223d2c 100%);
   color: #efe5ce;
   position: relative;
+  overflow: hidden;
   padding-top: 2rem;
+}
+
+.hero-gif-camada {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-gif-fundo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.34;
+  transform: scale(1.06) translate3d(0, 0, 0);
+  animation: balancoSuaveFloresta 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-gif-veio {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 42, 30, 0.84) 0%,
+    rgba(22, 42, 30, 0.62) 55%,
+    rgba(22, 42, 30, 0.45) 100%
+  );
+}
+
+@keyframes balancoSuaveFloresta {
+  0% {
+    transform: scale(1.06) translate3d(-1.2%, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(1.2%, -0.6%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gif-fundo {
+    animation: none;
+    transform: scale(1.04);
+  }
 }
 
 .hero-inner {
@@ -224,6 +286,35 @@ body {
   height: 55px;
 }
 
+.hero-slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #162a1e;
+  border: 1px solid rgba(239, 229, 206, 0.22);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+}
+
+.hero-slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out, transform 6s ease-out;
+  transform: scale(1.03);
+}
+
+.hero-slide-img.ativa {
+  opacity: 0.42;
+  transform: scale(1);
+}
+
 /* ================= CONTAINER ================= */
 .container {
   max-width: 1120px;
@@ -291,11 +382,11 @@ body {
   border-color: #162a1e;
 }
 
-/* ================= CARDS ================= */
+/* ================= CARDS E PAINÉIS ================= */
 .lista-etnias {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
-  gap: 1.75rem;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
 }
 
 .card-etnia {
@@ -383,6 +474,23 @@ body {
   color: #ffffff;
 }
 
+.btn-editar {
+  background: rgba(22, 42, 30, 0.08);
+  color: #162a1e;
+  border: 1px solid rgba(22, 42, 30, 0.2);
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-editar:hover {
+  background: #162a1e;
+  color: #efe5ce;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -435,6 +543,184 @@ body {
 .btn-ler-mais:hover {
   background-color: #d8643a;
   color: #ffffff;
+}
+
+/* === LAYOUT EDITORIAL: DOSSIÊS HORIZONTAIS === */
+.dossie-etnia {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  background: #ffffff;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(22, 42, 30, 0.1);
+  box-shadow: 0 12px 30px rgba(22, 42, 30, 0.08);
+}
+
+/* === PAINÉIS FULL-IMAGE COM TEXTO SOBREPOSTO === */
+.painel-etnia {
+  position: relative;
+  width: 100%;
+  min-height: 410px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #162a1e;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-shadow: 0 18px 40px rgba(22, 42, 30, 0.16);
+  border: 1px solid rgba(22, 42, 30, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.painel-etnia:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(22, 42, 30, 0.24);
+}
+
+.painel-imagem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.55s ease;
+}
+
+.painel-etnia:hover .painel-imagem {
+  transform: scale(1.03);
+}
+
+.painel-capa-ilustrada {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #162a1e 0%, #274734 100%);
+}
+
+.painel-capa-ilustrada svg {
+  width: 100%;
+  height: 100%;
+}
+
+.painel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13, 26, 18, 0.96) 0%,
+    rgba(13, 26, 18, 0.78) 45%,
+    rgba(13, 26, 18, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+.painel-topo-acoes {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.painel-btn-admin {
+  background: rgba(13, 26, 18, 0.65);
+  backdrop-filter: blur(8px);
+  color: #faf6ee;
+  border: 1px solid rgba(250, 246, 238, 0.25);
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.painel-btn-admin:hover {
+  background: rgba(229, 169, 59, 0.9);
+  color: #162a1e;
+  border-color: #e5a93b;
+}
+
+.painel-btn-excluir:hover {
+  background: #d8643a;
+  color: #ffffff;
+  border-color: #d8643a;
+}
+
+.painel-conteudo {
+  position: relative;
+  z-index: 2;
+  padding: 2.25rem 2.5rem;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.painel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.painel-tag-regiao {
+  background: rgba(229, 169, 59, 0.22);
+  border: 1px solid rgba(229, 169, 59, 0.5);
+  color: #f7d082;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.painel-tag-tronco {
+  background: rgba(250, 246, 238, 0.14);
+  border: 1px solid rgba(250, 246, 238, 0.28);
+  color: #faf6ee;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.painel-titulo {
+  font-size: 2.15rem;
+  line-height: 1.15;
+  color: #faf6ee;
+  margin: 0;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.painel-historia {
+  color: rgba(250, 246, 238, 0.9);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.painel-btn-ler {
+  margin-top: 0.4rem;
+  background: #d8643a;
+  color: #ffffff;
+  border: none;
+  padding: 0.72rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.painel-btn-ler:hover {
+  background: #c25229;
+  transform: translateX(3px);
 }
 
 /* ================= ESTADO VAZIO ================= */
@@ -517,7 +803,8 @@ body {
 }
 
 .formulario input,
-.formulario textarea {
+.formulario textarea,
+.input-select {
   width: 100%;
   padding: 0.85rem 1.05rem;
   border: 2px solid #dcd0b8;
@@ -529,7 +816,8 @@ body {
 }
 
 .formulario input:focus,
-.formulario textarea:focus {
+.formulario textarea:focus,
+.input-select:focus {
   outline: none;
   border-color: #223d2c;
   background-color: #ffffff;
@@ -716,117 +1004,6 @@ body {
   white-space: pre-line;
 }
 
-/* ================= RODAPÉ ================= */
-.rodape {
-  margin-top: auto;
-}
-
-.rodape-onda {
-  display: block;
-  width: 100%;
-  height: 40px;
-}
-
-.rodape-conteudo {
-  background-color: #162a1e;
-  color: #efe5ce;
-  padding: 1.4rem 1.5rem 1.8rem;
-  text-align: center;
-  font-size: 0.92rem;
-}
-
-/* ================= RESPONSIVO ================= */
-@media (max-width: 760px) {
- .hero-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem 2.75rem;
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  align-items: center;
-  gap: 2.5rem;
-}
-
-  .campos-grid,
-  .sobre-pilares {
-    grid-template-columns: 1fr;
-  }
-}
-.hero-slideshow {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-  aspect-ratio: 16 / 10;
-  border-radius: 22px;
-  overflow: hidden;
-  background-color: #162a1e;
-  border: 1px solid rgba(239, 229, 206, 0.22);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
-}
-
-.hero-slide-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  opacity: 0;
-  transition: opacity 1.4s ease-in-out, transform 6s ease-out;
-  transform: scale(1.03);
-}
-.hero-slide-img.ativa {
-  opacity: 0.42;
-  transform: scale(1);
-}
-
-.hero-slide-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1.4s ease-in-out, transform 6s ease-out;
-  transform: scale(1.04);
-}
-
-.hero-slide-img.ativa {
-  opacity: 0.38;
-  transform: scale(1);
-}
-.btn-editar {
-  background: rgba(22, 42, 30, 0.08);
-  color: #162a1e;
-  border: 1px solid rgba(22, 42, 30, 0.2);
-  padding: 0.32rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-editar:hover {
-  background: #162a1e;
-  color: #efe5ce;
-}
-
-.input-select {
-  width: 100%;
-  padding: 0.85rem 1rem;
-  border-radius: 14px;
-  border: 1.5px solid rgba(22, 42, 30, 0.16);
-  background-color: #ffffff;
-  color: #162a1e;
-  font-family: inherit;
-  font-size: 0.95rem;
-}
-
-.input-select:focus {
-  outline: none;
-  border-color: #d8643a;
-}
 .modal-secao-relacionada {
   margin-top: 1.5rem;
   padding-top: 1.15rem;
@@ -862,247 +1039,40 @@ body {
   font-size: 0.9rem;
   color: #223d2c;
 }
-/* === LAYOUT EDITORIAL: DOSSIÊS HORIZONTAIS === */
-.lista-etnias {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
+
+/* ================= RODAPÉ ================= */
+.rodape {
+  margin-top: auto;
 }
 
-.dossie-etnia {
-  display: grid;
-  grid-template-columns: 360px 1fr;
-  background: #ffffff;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid rgba(22, 42, 30, 0.1);
-  box-shadow: 0 12px 30px rgba(22, 42, 30, 0.08);
-}
-
-/* === PAINÉIS FULL-IMAGE COM TEXTO SOBREPOSTO === */
-.lista-etnias {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.painel-etnia {
-  position: relative;
+.rodape-onda {
+  display: block;
   width: 100%;
-  min-height: 410px;
-  border-radius: 24px;
-  overflow: hidden;
-  background: #162a1e;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  box-shadow: 0 18px 40px rgba(22, 42, 30, 0.16);
-  border: 1px solid rgba(22, 42, 30, 0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 40px;
 }
 
-.painel-etnia:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 48px rgba(22, 42, 30, 0.24);
-}
-
-.painel-imagem {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 25%;
-  transition: transform 0.55s ease;
-}
-
-.painel-etnia:hover .painel-imagem {
-  transform: scale(1.03);
-}
-
-.painel-capa-ilustrada {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #162a1e 0%, #274734 100%);
-}
-
-.painel-capa-ilustrada svg {
-  width: 100%;
-  height: 100%;
-}
-
-.painel-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(13, 26, 18, 0.96) 0%,
-    rgba(13, 26, 18, 0.78) 45%,
-    rgba(13, 26, 18, 0.18) 100%
-  );
-  pointer-events: none;
-}
-
-.painel-topo-acoes {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  z-index: 3;
-  display: flex;
-  gap: 0.5rem;
-}
-
-.painel-btn-admin {
-  background: rgba(13, 26, 18, 0.65);
-  backdrop-filter: blur(8px);
-  color: #faf6ee;
-  border: 1px solid rgba(250, 246, 238, 0.25);
-  padding: 0.42rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.painel-btn-admin:hover {
-  background: rgba(229, 169, 59, 0.9);
-  color: #162a1e;
-  border-color: #e5a93b;
-}
-
-.painel-btn-excluir:hover {
-  background: #d8643a;
-  color: #ffffff;
-  border-color: #d8643a;
-}
-
-.painel-conteudo {
-  position: relative;
-  z-index: 2;
-  padding: 2.25rem 2.5rem;
-  max-width: 780px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.85rem;
-}
-
-.painel-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.painel-tag-regiao {
-  background: rgba(229, 169, 59, 0.22);
-  border: 1px solid rgba(229, 169, 59, 0.5);
-  color: #f7d082;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.painel-tag-tronco {
-  background: rgba(250, 246, 238, 0.14);
-  border: 1px solid rgba(250, 246, 238, 0.28);
-  color: #faf6ee;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 500;
-}
-
-.painel-titulo {
-  font-size: 2.15rem;
-  line-height: 1.15;
-  color: #faf6ee;
-  margin: 0;
-  letter-spacing: -0.02em;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-}
-
-.painel-historia {
-  color: rgba(250, 246, 238, 0.9);
-  font-size: 1.02rem;
-  line-height: 1.65;
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.painel-btn-ler {
-  margin-top: 0.4rem;
-  background: #d8643a;
-  color: #ffffff;
-  border: none;
-  padding: 0.72rem 1.35rem;
-  border-radius: 999px;
+.rodape-conteudo {
+  background-color: #162a1e;
+  color: #efe5ce;
+  padding: 1.4rem 1.5rem 1.8rem;
+  text-align: center;
   font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.painel-btn-ler:hover {
-  background: #c25229;
-  transform: translateX(3px);
-}
-
-@media (max-width: 768px) {
-  .painel-etnia {
-    min-height: 360px;
-  }
-
-  .painel-conteudo {
-    padding: 1.5rem;
-  }
-
-  .painel-titulo {
-    font-size: 1.65rem;
-  }
-}
-.lista-etnias {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 0 !important;
-}
-
-/* =========================================================
-   RESPONSIVIDADE GLOBAL (DESKTOP, TABLET E MOBILE)
-   ========================================================= */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-img, iframe, svg {
-  max-width: 100%;
-}
-
-/* --- TABLET (até 960px) --- */
+/* ================= RESPONSIVIDADE ================= */
 @media (max-width: 960px) {
-  /* Navbar empilha logo e botões confortavelmente */
-  header nav, .navbar-container {
+  header nav,
+  .navbar-container {
     flex-wrap: wrap !important;
     justify-content: center !important;
     gap: 0.75rem !important;
     padding: 0.85rem 1rem !important;
   }
 
-  /* Painéis principais da Home */
   .painel-etnia {
     min-height: 440px !important;
   }
 
-  /* Dicionário A-Z: transforma grade de 3 colunas em 2 colunas */
   dl > div {
     grid-template-columns: 1fr auto !important;
     gap: 0.65rem !important;
@@ -1118,278 +1088,11 @@ img, iframe, svg {
   }
 }
 
-/* --- CELULAR (até 640px) --- */
-@media (max-width: 640px) {
-  /* Ajuste geral de containers e seções */
-  section, main {
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-  }
-
-  /* Botões do menu superior em pílulas menores e centralizadas */
-  header button, nav button {
-    padding: 0.48rem 0.85rem !important;
-    font-size: 0.82rem !important;
-  }
-
-  /* Painéis Full-Image dos Povos na Home */
-  .painel-etnia {
-    min-height: 390px !important;
-    border-radius: 18px !important;
-    margin-bottom: 1.35rem !important;
-  }
-
-  .painel-etnia > div:last-child {
-    padding: 1.35rem 1.25rem !important;
-    gap: 0.6rem !important;
-  }
-
-  .painel-etnia h2 {
-    font-size: 1.55rem !important;
-  }
-
-  .painel-etnia p {
-    font-size: 0.92rem !important;
-  }
-
-  /* Botões Editar/Remover no topo do painel */
-  .painel-etnia > div:nth-child(3) {
-    top: 0.85rem !important;
-    right: 0.85rem !important;
-  }
-
-  .painel-etnia > div:nth-child(3) button {
-    padding: 0.35rem 0.72rem !important;
-    font-size: 0.76rem !important;
-  }
-
-  /* Página Completa de Dossiê do Povo */
-  div[style*="z-index: 9999"] header {
-    padding: 0.75rem 1rem !important;
-  }
-
-  div[style*="z-index: 9999"] section:first-of-type {
-    min-height: 340px !important;
-  }
-
-  div[style*="z-index: 9999"] section:first-of-type > div:last-child {
-    padding: 2rem 1.15rem !important;
-  }
-
-  div[style*="z-index: 9999"] main {
-    grid-template-columns: 1fr !important;
-    padding: 1.5rem 1rem 3rem !important;
-    gap: 1.5rem !important;
-  }
-
-  div[style*="z-index: 9999"] iframe {
-    height: 240px !important;
-  }
-
-  /* Dicionário A-Z e Cabeçalhos escuros */
-  div[style*="background: rgb(22, 42, 30)"],
-  div[style*="background: #162a1e"] {
-    padding: 1.5rem 1.25rem !important;
-    border-radius: 18px !important;
-  }
-
-  div[style*="background: rgb(22, 42, 30)"] h1,
-  div[style*="background: #162a1e"] h1 {
-    font-size: 1.55rem !important;
-  }
-
-  /* Formulários de cadastro em 1 coluna no celular */
-  form {
-    grid-template-columns: 1fr !important;
-    padding: 1.2rem !important;
-  }
-
-  /* Modais de edição/cadastro */
-  dialog, .modal-content, form[style*="max-width"] {
-    width: 94vw !important;
-    margin: 1rem auto !important;
-  }
-}
-
-/* =========================================================
-   RESPONSIVIDADE GLOBAL (DESKTOP, TABLET E MOBILE)
-   ========================================================= */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-img, iframe, svg {
-  max-width: 100%;
-}
-
-/* --- TABLET (até 960px) --- */
-@media (max-width: 960px) {
-  /* Navbar empilha logo e botões confortavelmente */
-  header nav, .navbar-container {
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 0.75rem !important;
-    padding: 0.85rem 1rem !important;
-  }
-
-  /* Painéis principais da Home */
-  .painel-etnia {
-    min-height: 440px !important;
-  }
-
-  /* Dicionário A-Z: transforma grade de 3 colunas em 2 colunas */
-  dl > div {
-    grid-template-columns: 1fr auto !important;
-    gap: 0.65rem !important;
-  }
-
-  dl > div > dt {
-    grid-column: 1 / 2 !important;
-  }
-
-  dl > div > dd {
-    grid-column: 1 / -1 !important;
-    margin-top: 0.35rem !important;
-  }
-}
-
-/* --- CELULAR (até 640px) --- */
-@media (max-width: 640px) {
-  /* Ajuste geral de containers e seções */
-  section, main {
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-  }
-
-  /* Botões do menu superior em pílulas menores e centralizadas */
-  header button, nav button {
-    padding: 0.48rem 0.85rem !important;
-    font-size: 0.82rem !important;
-  }
-
-  /* Painéis Full-Image dos Povos na Home */
-  .painel-etnia {
-    min-height: 390px !important;
-    border-radius: 18px !important;
-    margin-bottom: 1.35rem !important;
-  }
-
-  .painel-etnia > div:last-child {
-    padding: 1.35rem 1.25rem !important;
-    gap: 0.6rem !important;
-  }
-
-  .painel-etnia h2 {
-    font-size: 1.55rem !important;
-  }
-
-  .painel-etnia p {
-    font-size: 0.92rem !important;
-  }
-
-  /* Botões Editar/Remover no topo do painel */
-  .painel-etnia > div:nth-child(3) {
-    top: 0.85rem !important;
-    right: 0.85rem !important;
-  }
-
-  .painel-etnia > div:nth-child(3) button {
-    padding: 0.35rem 0.72rem !important;
-    font-size: 0.76rem !important;
-  }
-
-  /* Página Completa de Dossiê do Povo */
-  div[style*="z-index: 9999"] header {
-    padding: 0.75rem 1rem !important;
-  }
-
-  div[style*="z-index: 9999"] section:first-of-type {
-    min-height: 340px !important;
-  }
-
-  div[style*="z-index: 9999"] section:first-of-type > div:last-child {
-    padding: 2rem 1.15rem !important;
-  }
-
-  div[style*="z-index: 9999"] main {
-    grid-template-columns: 1fr !important;
-    padding: 1.5rem 1rem 3rem !important;
-    gap: 1.5rem !important;
-  }
-
-  div[style*="z-index: 9999"] iframe {
-    height: 240px !important;
-  }
-
-  /* Dicionário A-Z e Cabeçalhos escuros */
-  div[style*="background: rgb(22, 42, 30)"],
-  div[style*="background: #162a1e"] {
-    padding: 1.5rem 1.25rem !important;
-    border-radius: 18px !important;
-  }
-
-  div[style*="background: rgb(22, 42, 30)"] h1,
-  div[style*="background: #162a1e"] h1 {
-    font-size: 1.55rem !important;
-  }
-
-  /* Formulários de cadastro em 1 coluna no celular */
-  form {
-    grid-template-columns: 1fr !important;
-    padding: 1.2rem !important;
-  }
-
-  /* Modais de edição/cadastro */
-  dialog, .modal-content, form[style*="max-width"] {
-    width: 94vw !important;
-    margin: 1rem auto !important;
-  }
-}
-
-/* === AJUSTE FINO MOBILE (HERO E NAVBAR) === */
-@media (max-width: 768px) {
-  .navbar, header > div, nav {
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-    gap: 0.75rem !important;
-  }
-
-  .nav-links, nav ul, header nav {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    width: 100% !important;
-    gap: 0.5rem !important;
-  }
-
-  .hero-grid, .hero-container, .hero-content, .hero > div {
-    display: flex !important;
-    flex-direction: column !important;
-    grid-template-columns: 1fr !important;
-    gap: 1.25rem !important;
-    padding: 1.5rem 1.1rem !important;
-  }
-
-  .hero h1, section h1 {
-    font-size: 1.85rem !important;
-    line-height: 1.2 !important;
-    word-break: normal !important;
-  }
-
-  .hero-visual, .hero-card, .hero-ilustracao {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-
-/* === FORÇA RESPONSIVIDADE TOTAL NO TOPO / HERO (MOBILE E TABLET) === */
 @media (max-width: 900px) {
-  header, header > *, main > section:first-child, main > section:first-child > * {
+  header,
+  header > *,
+  main > section:first-child,
+  main > section:first-child > * {
     display: flex !important;
     flex-direction: column !important;
     width: 100% !important;
@@ -1398,7 +1101,9 @@ img, iframe, svg {
     grid-template-columns: 1fr !important;
   }
 
-  header nav, header ul, header > div > div:last-child {
+  header nav,
+  header ul,
+  header > div > div:last-child {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     width: 100% !important;
@@ -1423,29 +1128,165 @@ img, iframe, svg {
     font-size: 0.98rem !important;
   }
 }
-/* Fundo com grafismos encravados sutis */
-.fundo-grafismo-encravado {
-  background-color: #faf8f3; /* tom off-white/areia natural, menos agressivo que branco puro */
-  background-image: 
-    /* Sombra interna suave para efeito de baixo-relevo */
-    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%235c4732' stroke-width='1.15' stroke-opacity='0.065' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Losango Marajoara central --%3E%3Cpath d='M70 18 L92 40 L70 62 L48 40 Z'/%3E%3Cpath d='M70 26 L84 40 L70 54 L56 40 Z'/%3E%3Ccircle cx='70' cy='40' r='2.5'/%3E%3C!-- Escalonado / grega lateral esquerda --%3E%3Cpath d='M14 22 H26 V34 H34 V46 H22'/%3E%3C!-- Escalonado / grega lateral direita --%3E%3Cpath d='M126 22 H114 V34 H106 V46 H118'/%3E%3C!-- Runa em cruz / encruzilhada inferior --%3E%3Cpath d='M35 92 V116 M23 104 H47 M29 98 L41 110 M41 98 L29 110'/%3E%3C!-- Espinha / flecha geométrica inferior direita --%3E%3Cpath d='M92 114 L106 94 L120 114 M106 94 V122 M98 106 L106 100 L114 106'/%3E%3C!-- Pontos de entalhe --%3E%3Ccircle cx='70' cy='84' r='1.5'/%3E%3Ccircle cx='18' cy='74' r='1.5'/%3E%3Ccircle cx='122' cy='74' r='1.5'/%3E%3C/g%3E%3C/svg%3E"),
-    /* Segundo layer deslocado em 1px para simular relevo cravado na luz */
-    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M70 19 L92 41 L70 63 L48 41 Z'/%3E%3Cpath d='M70 27 L84 41 L70 55 L56 41 Z'/%3E%3Cpath d='M14 23 H26 V35 H34 V47 H22'/%3E%3Cpath d='M126 23 H114 V35 H106 V47 H118'/%3E%3Cpath d='M35 93 V117 M23 105 H47 M29 99 L41 111 M41 99 L29 111'/%3E%3Cpath d='M92 115 L106 95 L120 115 M106 95 V123 M98 107 L106 101 L114 107'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 140px 140px;
-  background-repeat: repeat;
+
+@media (max-width: 768px) {
+  .painel-etnia {
+    min-height: 360px;
+  }
+
+  .painel-conteudo {
+    padding: 1.5rem;
+  }
+
+  .painel-titulo {
+    font-size: 1.65rem;
+  }
+
+  .navbar,
+  header > div,
+  nav {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 0.75rem !important;
+  }
+
+  .nav-links,
+  nav ul,
+  header nav {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+    gap: 0.5rem !important;
+  }
+
+  .hero-grid,
+  .hero-container,
+  .hero-content,
+  .hero > div {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+    padding: 1.5rem 1.1rem !important;
+  }
+
+  .hero h1,
+  section h1 {
+    font-size: 1.85rem !important;
+    line-height: 1.2 !important;
+    word-break: normal !important;
+  }
+
+  .hero-visual,
+  .hero-card,
+  .hero-ilustracao {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
 }
-/* Grafismos dourados translúcidos no fundo claro */
-.fundo-runas-douradas {
-  position: relative;
-  background-color: #f7f4ec;
-  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b58524' stroke-width='1.5' stroke-opacity='0.22' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Losango duplo central --%3E%3Cpolygon points='80,18 106,44 80,70 54,44'/%3E%3Cpolygon points='80,28 96,44 80,60 64,44'/%3E%3Ccircle cx='80' cy='44' r='3' fill='%23b58524' fill-opacity='0.18'/%3E%3C!-- Escalonados laterais --%3E%3Cpath d='M16 24 H30 V38 H40 V52 H26'/%3E%3Cpath d='M144 24 H130 V38 H120 V52 H134'/%3E%3C!-- Símbolo de encruzilhada / runa inferior esquerda --%3E%3Cpath d='M42 104 V134 M27 119 H57 M33 110 L51 128 M51 110 L33 128'/%3E%3C!-- Traço geométrico inferior direito --%3E%3Cpath d='M104 132 L120 104 L136 132 M120 104 V140 M110 120 L120 112 L130 120'/%3E%3C!-- Pontos de entalhe --%3E%3Ccircle cx='80' cy='96' r='2' fill='%23b58524' fill-opacity='0.22'/%3E%3Ccircle cx='22' cy='86' r='2' fill='%23b58524' fill-opacity='0.22'/%3E%3Ccircle cx='138' cy='86' r='2' fill='%23b58524' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 160px 160px;
-  background-repeat: repeat;
+
+@media (max-width: 760px) {
+  .hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 2.75rem;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .campos-grid,
+  .sobre-pilares {
+    grid-template-columns: 1fr;
+  }
 }
-body,
-.fundo-runas-douradas {
-  background-color: #f7f4ec;
-  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b58524' stroke-width='1.5' stroke-opacity='0.24' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='80,18 106,44 80,70 54,44'/%3E%3Cpolygon points='80,28 96,44 80,60 64,44'/%3E%3Ccircle cx='80' cy='44' r='3' fill='%23b58524' fill-opacity='0.2'/%3E%3Cpath d='M16 24 H30 V38 H40 V52 H26'/%3E%3Cpath d='M144 24 H130 V38 H120 V52 H134'/%3E%3Cpath d='M42 104 V134 M27 119 H57 M33 110 L51 128 M51 110 L33 128'/%3E%3Cpath d='M104 132 L120 104 L136 132 M120 104 V140 M110 120 L120 112 L130 120'/%3E%3Ccircle cx='80' cy='96' r='2' fill='%23b58524' fill-opacity='0.24'/%3E%3Ccircle cx='22' cy='86' r='2' fill='%23b58524' fill-opacity='0.24'/%3E%3Ccircle cx='138' cy='86' r='2' fill='%23b58524' fill-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 160px 160px;
-  background-repeat: repeat;
+
+@media (max-width: 640px) {
+  section,
+  main {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  header button,
+  nav button {
+    padding: 0.48rem 0.85rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  .painel-etnia {
+    min-height: 390px !important;
+    border-radius: 18px !important;
+    margin-bottom: 1.35rem !important;
+  }
+
+  .painel-etnia > div:last-child {
+    padding: 1.35rem 1.25rem !important;
+    gap: 0.6rem !important;
+  }
+
+  .painel-etnia h2 {
+    font-size: 1.55rem !important;
+  }
+
+  .painel-etnia p {
+    font-size: 0.92rem !important;
+  }
+
+  .painel-etnia > div:nth-child(3) {
+    top: 0.85rem !important;
+    right: 0.85rem !important;
+  }
+
+  .painel-etnia > div:nth-child(3) button {
+    padding: 0.35rem 0.72rem !important;
+    font-size: 0.76rem !important;
+  }
+
+  div[style*="z-index: 9999"] header {
+    padding: 0.75rem 1rem !important;
+  }
+
+  div[style*="z-index: 9999"] section:first-of-type {
+    min-height: 340px !important;
+  }
+
+  div[style*="z-index: 9999"] section:first-of-type > div:last-child {
+    padding: 2rem 1.15rem !important;
+  }
+
+  div[style*="z-index: 9999"] main {
+    grid-template-columns: 1fr !important;
+    padding: 1.5rem 1rem 3rem !important;
+    gap: 1.5rem !important;
+  }
+
+  div[style*="z-index: 9999"] iframe {
+    height: 240px !important;
+  }
+
+  div[style*="background: rgb(22, 42, 30)"],
+  div[style*="background: #162a1e"] {
+    padding: 1.5rem 1.25rem !important;
+    border-radius: 18px !important;
+  }
+
+  div[style*="background: rgb(22, 42, 30)"] h1,
+  div[style*="background: #162a1e"] h1 {
+    font-size: 1.55rem !important;
+  }
+
+  form {
+    grid-template-columns: 1fr !important;
+    padding: 1.2rem !important;
+  }
+
+  dialog,
+  .modal-content,
+  form[style*="max-width"] {
+    width: 94vw !important;
+    margin: 1rem auto !important;
+  }
 }
