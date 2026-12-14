@@ -1,26 +1,24 @@
-# Pindorama — Enciclopédia Digital sobre Povos Indígenas do Brasil
+# Pindorama — Povos Originários do Brasil
 
-Projeto final do Programa Transforma Futuros (Recode), desenvolvido para reunir informações sobre etnias, terras indígenas, legislação e um glossário com pronúncia em áudio em uma interface web organizada e acessível.
+Enciclopédia cultural digital dedicada à valorização, memória, línguas e territórios dos povos indígenas do Brasil.
 
-## Demonstração e Repositório
-- **Site ao vivo (Vercel):**
-https://pindorama-six.vercel.app/
-- **Repositório:** `https://github.com/cmachado-log/Pindorama`
+## Proposta e Impacto Social
 
-## Funcionalidades atuais
-- **Exploração de etnias e terras indígenas:** navegação estruturada por categorias e informações culturais.
-- **Legislação e direitos:** consulta a marcos legais e direitos indígenas.
-- **Glossário com áudio:** termos com reprodução de áudio para apoiar a pronúncia.
-- **Modo híbrido:** funcionamento com base local e integração com API, mantendo disponibilidade mesmo sem conexão com o servidor.
+* **Problema:** combater a desinformação e a invisibilidade histórica sobre a diversidade dos povos originários brasileiros.
+* **Público-alvo:** estudantes, pesquisadores, educadores e público adulto interessado em cultura, história e territórios indígenas.
+* **Objetivos de Desenvolvimento Sustentável (ODS):**
+  * **ODS 4 — Educação de Qualidade:** acesso estruturado a informações sobre etnias, línguas, glossário e dossiês culturais.
+  * **ODS 10 — Redução das Desigualdades:** reconhecimento da pluralidade cultural e dos territórios originários.
+* **Impacto esperado:** ampliar o acesso a conteúdos organizados e confiáveis sobre a sociodiversidade indígena, incentivando pesquisa, respeito e participação colaborativa com curadoria.
 
-## Stack utilizada
-- **Frontend:** React, Vite e CSS (com grafismos geométricos sutis em SVG no fundo claro)
-- **Backend e banco de dados:** Java, Spring Boot e MySQL (API REST e operações CRUD)
-- **Versionamento e deploy:** Git, GitHub e Vercel
+## Fluxo de Contribuição e Curadoria
 
-## Próximos passos planejados
-- **Mapa dinâmico:** plotagem automática de novos povos/cadastros conforme o nível de localização informado (de região ou hemisfério amplo até vila ou ponto específico).
-- **Árvore linguística:** visualização interativa dos troncos, famílias e línguas indígenas conectada ao glossário.
+* Novos cadastros de povos/etnias e sugestões/atualizações (tanto na aba `Sugestão` quanto dentro do dossiê de cada povo) não entram automaticamente na base pública: vão para análise da equipe.
+* A curadoria dos itens pendentes fica restrita ao acesso da equipe, permitindo aprovar (incorporando ao acervo, terras indígenas e mural de contribuintes) ou rejeitar envios.
 
-## Contexto do projeto
-Desenvolvido como projeto final do **Programa Transforma Futuros (Recode)** por **Cristian Machado da Silva**, unindo prática full-stack, resolução de problemas de build/deploy em nuvem e cuidado com a apresentação da informação.
+## Arquitetura do Projeto
+
+* **`src/` e `public/` (Frontend em React + Vite):** interface componentizada com navegação por abas (`Povos & Etnias`, `Terras Indígenas`, `Glossário`, `Sugestão`, `Contribuintes` e `Sobre & ODS`), busca, filtro por região, dossiês completos e persistência local (`localStorage`) com suporte a integração com API via `VITE_API_URL`.
+* **Backend & Banco de Dados (Java + MySQL):** modelagem relacional e estrutura de endpoints REST para etnias, terras indígenas e glossário.
+
+* * **Site publicado:** https://pindorama-six.vercel.app
